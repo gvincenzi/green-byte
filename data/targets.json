@@ -20,14 +20,14 @@
     "traffic_source_it": "Observatoire Vos Démarches Essentielles (DINUM)"
   },
   {
-    "id": "restos-du-coeur",
-    "name": "Les Restos du Cœur",
-    "url": "https://www.restosducoeur.org",
+    "id": "emmaus-france",
+    "name": "Emmaüs France",
+    "url": "https://www.emmaus-france.org",
     "country": "FR",
     "category": "social",
-    "annual_visits": 6200000,
-    "traffic_source_fr": "Rapport annuel Restos du Cœur / Estimation web",
-    "traffic_source_it": "Rapporto annuale Restos du Cœur / Stima web"
+    "annual_visits": 1659104,
+    "traffic_source_fr": "Rapport d'activité 2024 Emmaüs France (p. 41)",
+    "traffic_source_it": "Rapporto attività 2024 Emmaüs France (p. 41)"
   },
   {
     "id": "secours-populaire",
@@ -90,14 +90,14 @@
     "traffic_source_it": "Rapporto annuale DG COMM Parlamento Europeo"
   },
   {
-    "id": "amnesty-org",
-    "name": "Amnesty International",
-    "url": "https://www.amnesty.org",
+    "id": "msf-org",
+    "name": "Médecins Sans Frontières (MSF)",
+    "url": "https://www.msf.org",
     "country": "EU",
     "category": "social",
-    "annual_visits": 19500000,
-    "traffic_source_fr": "Estimation trafic global Amnesty / SimilarWeb",
-    "traffic_source_it": "Stima traffico globale Amnesty / SimilarWeb"
+    "annual_visits": 8500000,
+    "traffic_source_fr": "Estimation trafic global MSF / SimilarWeb",
+    "traffic_source_it": "Stima traffico globale MSF / SimilarWeb"
   },
   {
     "id": "gov-uk",
@@ -108,6 +108,16 @@
     "annual_visits": 500000000,
     "traffic_source_fr": "Government Digital Service (GDS) UK",
     "traffic_source_it": "Government Digital Service (GDS) UK"
+  },
+  {
+    "id": "ec-europa",
+    "name": "Commissione Europea / Commission Européenne",
+    "url": "https://commission.europa.eu",
+    "country": "EU",
+    "category": "parliaments",
+    "annual_visits": 120000000,
+    "traffic_source_fr": "Estimation Europa Analytics / DG COMM",
+    "traffic_source_it": "Stima Europa Analytics / DG COMM"
   },
   {
     "id": "lowtech-mag",
@@ -132,7 +142,7 @@
   {
     "id": "elysee-2027",
     "name": "Élysée 2027 (PoC Open Source)",
-    "url": "https://gvincenzi.github.io/elysee2027/",
+    "url": "https://gvincenzi.github.io/elysee-2027/",
     "country": "FR",
     "category": "civic_tech",
     "annual_visits": 150000,
