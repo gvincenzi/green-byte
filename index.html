@@ -5,48 +5,61 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Green Byte — Osservatorio sulla sobrietà digitale e simulatore cittadino d'impronta carbonio (ADEME / EcoIndex).">
   <meta name="theme-color" content="#14532d">
-  <!-- Favicon & iOS -->
   <link rel="icon" type="image/png" href="img/icon-192.png">
   <link rel="apple-touch-icon" href="img/icon-192.png">
-
-  <!-- Open Graph (WhatsApp, LinkedIn, Telegram, Facebook) -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Green Byte — Byte Verde / Octet Vert">
   <meta property="og:description" content="Osservatorio sulla sobrietà digitale e simulatore cittadino d'impronta carbonio (ADEME / EcoIndex).">
-  <meta property="og:image" content="https://gvincenzi.github.io/green-byte/img/icon-512.png">
+  <meta property="og:image" content="https://gvincenzi.github.io/green-byte/img/icon-192.png">
   <meta property="og:url" content="https://gvincenzi.github.io/green-byte/">
-
-  <!-- X / Twitter Card -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Green Byte — Byte Verde / Octet Vert">
-  <meta name="twitter:description" content="Osservatorio sulla sobrietà digitale e simulatore cittadino d'impronta carbonio (ADEME / EcoIndex).">
-  <meta name="twitter:image" content="https://gvincenzi.github.io/green-byte/img/icon-512.png">
-
   <title>Green Byte — Byte Verde / Octet Vert</title>
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <!-- Sprite SVG nascosto: icone riutilizzabili con peso minimo -->
+  <svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true">
+    <symbol id="ic-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></symbol>
+    <symbol id="ic-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.2-1.1.6L3 8l6 4-3 3-3-1-1 1 4 3 3 4 1-1-1-3 3-3 4 6 1.2-.7c.4-.2.7-.6.6-1.1z"/></symbol>
+    <symbol id="ic-bottle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v3l2 3v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8l2-3V2z"/><path d="M8 12h8"/></symbol>
+    <symbol id="ic-coffee" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></symbol>
+    <symbol id="ic-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M22 8l-6 4 6 4V8z"/></symbol>
+    <symbol id="ic-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="ic-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></symbol>
+    <symbol id="ic-device" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="12" rx="2"/><line x1="2" y1="19" x2="22" y2="19"/></symbol>
+  </svg>
+
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand-wrap">
-        <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="42" height="42" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
           <rect width="64" height="64" rx="14" fill="#14532d"/>
           <path d="M46 18C30 18 18 28 18 44c0 1.2.1 2.2.3 3 15.8-.2 27.7-12.2 27.7-29z" fill="#4ade80"/>
           <path d="M18 47L35 30" stroke="#14532d" stroke-width="3.5" stroke-linecap="round"/>
           <circle cx="36" cy="29" r="3.5" fill="#ffffff"/>
+        <symbol id="ic-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></symbol>
+        <symbol id="ic-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
         </svg>
         <div>
           <h1 class="brand">Green Byte <span class="brand-sub" data-i18n="brandSub">/ Byte Verde</span></h1>
           <p class="tagline" data-i18n="tagline">Osservatorio sulla sobrietà digitale &amp; simulatore cittadino (ADEME / EcoIndex)</p>
         </div>
       </div>
-
-      <div class="lang-switch" role="group" aria-label="Language selector">
-        <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
-        <button type="button" class="lang-btn active" data-lang="it" aria-pressed="true">IT</button>
+      <div class="header-actions">
+        <button type="button" id="btn-drawer-sources" class="icon-btn" data-i18n-title="navSources" aria-label="Sorgenti dati" title="Sorgenti dati">
+          <svg class="ic" aria-hidden="true"><use href="#ic-db"/></svg>
+        </button>
+        <button type="button" id="btn-drawer-legal" class="icon-btn" data-i18n-title="navLegal" aria-label="Informazioni legali" title="Informazioni legali">
+          <svg class="ic" aria-hidden="true"><use href="#ic-info"/></svg>
+        </button>
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+          <button type="button" class="lang-btn active" data-lang="it" aria-pressed="true">IT</button>
+        </div>
       </div>
     </div>
+
     <nav class="container main-nav" aria-label="Navigazione principale">
       <button type="button" class="nav-btn active" data-tab="observatory" data-i18n="navObs" aria-current="page">Osservatorio Istituzionale</button>
       <button type="button" class="nav-btn" data-tab="simulator" data-i18n="navSim">Simulatore Cittadino</button>
@@ -55,61 +68,84 @@
 
   <main class="container">
     <!-- SEZIONE 1: OSSERVATORIO ISTITUZIONALE & EFFETTO SCALA -->
-    <section id="observatory" class="card" aria-labelledby="obs-title">
-      <div class="section-head">
-        <div>
-          <h2 id="obs-title" data-i18n="obsTitle">1. Osservatorio Istituzionale &amp; Sociale</h2>
-          <p class="muted" data-i18n="obsDesc">Impronta digitale reale dei portali pubblici, delle associazioni sociali e dei riferimenti Civic Tech.</p>
+    <section id="observatory" aria-labelledby="obs-title">
+      <!-- Hero Marketing Compatto -->
+      <div class="hero-card">
+        <div class="hero-copy">
+          <span class="hero-kicker" data-i18n="heroKicker">SOBRIETÀ DIGITALE &amp; OPEN DATA</span>
+          <h2 id="obs-title" data-i18n="heroTitle">Quanto pesa davvero un clic sui siti pubblici?</h2>
+          <p class="muted" data-i18n="heroDesc">Dietro ogni pagina web c'è energia reale. Confronta i portali istituzionali e scopri quanto CO₂e si risparmia passando alla Classe A.</p>
+          <div class="hero-kpis">
+            <span class="kpi-pill" data-i18n="kpi1">Target Classe A: 180 Ko</span>
+            <span class="kpi-pill" data-i18n="kpi2">Fino a -93% di dati in rete</span>
+            <span class="kpi-pill" data-i18n="kpi3">Zero cookie • 100% Open Data</span>
+          </div>
         </div>
-        <div class="export-group">
-          <button type="button" id="btn-export-csv" class="btn-secondary" data-i18n="exportCsv">Esporta CSV</button>
-          <button type="button" id="btn-export-json" class="btn-secondary" data-i18n="exportJson">Esporta JSON</button>
+        <!-- Illustrazione Duotone leggera: Pagina Pesante vs Sobria -->
+        <svg class="hero-art" viewBox="0 0 220 130" width="220" height="130" aria-hidden="true">
+          <rect x="8" y="16" width="90" height="98" rx="10" fill="var(--surface-alt)" stroke="#ea580c" stroke-width="2"/>
+          <rect x="18" y="28" width="70" height="10" rx="3" fill="#ea580c" opacity="0.35"/>
+          <rect x="18" y="46" width="70" height="28" rx="4" fill="#ea580c" opacity="0.2"/>
+          <rect x="18" y="82" width="44" height="8" rx="3" fill="#ea580c" opacity="0.35"/>
+          <text x="53" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="#ea580c">~3 000 Ko (E)</text>
+          <path d="M104 65h14m-4-5l5 5-5 5" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <rect x="124" y="28" width="88" height="74" rx="10" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2"/>
+          <rect x="134" y="40" width="68" height="8" rx="3" fill="var(--primary)" opacity="0.4"/>
+          <rect x="134" y="54" width="52" height="8" rx="3" fill="var(--primary)" opacity="0.25"/>
+          <text x="168" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">180 Ko (A)</text>
+        </svg>
+      </div>
+
+      <!-- Tabella Osservatorio con Filtri a Pillole -->
+      <article class="card">
+        <div class="section-head">
+          <div>
+            <h3 data-i18n="obsTitle">1. Osservatorio Istituzionale, Sociale &amp; Benchmark</h3>
+            <p class="muted small" data-i18n="obsDesc">Impronta digitale dei portali pubblici, delle associazioni sociali e dei riferimenti di sobrietà.</p>
+          </div>
+          <div class="export-group">
+            <button type="button" id="btn-export-csv" class="btn-secondary" data-i18n="exportCsv">Esporta CSV</button>
+            <button type="button" id="btn-export-json" class="btn-secondary" data-i18n="exportJson">Esporta JSON</button>
+          </div>
         </div>
-      </div>
 
-      <div class="filters" role="region" aria-label="Filtri">
-        <label class="field">
-          <span data-i18n="filterCountry">Paese</span>
-          <select id="filter-country">
-            <option value="ALL" data-i18n="optAll">Tutti</option>
-            <option value="FR" data-i18n="optFr">Francia</option>
-            <option value="IT" data-i18n="optIt">Italia</option>
-            <option value="EU" data-i18n="optEu">UE / Internazionale</option>
-          </select>
-        </label>
-        <label class="field">
-          <span data-i18n="filterCategory">Categoria</span>
-          <select id="filter-category">
-            <option value="ALL" data-i18n="optAll">Tutti</option>
-            <option value="parliaments" data-i18n="catParliaments">Parlamenti &amp; Governi</option>
-            <option value="public_services" data-i18n="catServices">Servizi Pubblici</option>
-            <option value="social" data-i18n="catSocial">Associazioni &amp; Sociale</option>
-            <option value="civic_tech" data-i18n="catCivic">Riferimento Civic Tech</option>
-          </select>
-        </label>
-      </div>
+        <div class="pill-filters">
+          <div class="pill-group" data-filter="country" role="group" aria-label="Paese">
+            <button type="button" class="pill active" data-val="ALL" data-i18n="optAll">Tutti</button>
+            <button type="button" class="pill" data-val="FR" data-i18n="optFr">🇫🇷 Francia</button>
+            <button type="button" class="pill" data-val="IT" data-i18n="optIt">🇮🇹 Italia</button>
+            <button type="button" class="pill" data-val="EU" data-i18n="optEu">🌍 UE / Int.</button>
+          </div>
+          <div class="pill-group" data-filter="category" role="group" aria-label="Categoria">
+            <button type="button" class="pill active" data-val="ALL" data-i18n="optAll">Tutti</button>
+            <button type="button" class="pill" data-val="parliaments" data-i18n="catParliaments">🏛️ Istituzioni</button>
+            <button type="button" class="pill" data-val="public_services" data-i18n="catServices">🏢 Servizi</button>
+            <button type="button" class="pill" data-val="social" data-i18n="catSocial">🤝 Sociale</button>
+            <button type="button" class="pill" data-val="civic_tech" data-i18n="catCivic">🌿 Sobrietà / PoC</button>
+          </div>
+        </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th data-i18n="thSite">Sito / Organizzazione</th>
-              <th data-i18n="thCategory">Categoria</th>
-              <th class="num" data-i18n="thWeight">Peso (Ko)</th>
-              <th class="num" data-i18n="thTech">Req / DOM</th>
-              <th class="center" data-i18n="thEco">EcoIndex</th>
-              <th class="num" data-i18n="thCo2">gCO₂e / visita</th>
-              <th class="num" data-i18n="thTraffic">Visite / anno</th>
-            </tr>
-          </thead>
-          <tbody id="sites-tbody"></tbody>
-        </table>
-      </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="thSite">Sito / Organizzazione</th>
+                <th data-i18n="thCategory">Categoria</th>
+                <th class="num" data-i18n="thWeight">Peso (Ko)</th>
+                <th class="num" data-i18n="thTech">Req / DOM</th>
+                <th class="center" data-i18n="thEco">EcoIndex</th>
+                <th class="num" data-i18n="thCo2">gCO₂e / visita</th>
+                <th class="num" data-i18n="thTraffic">Visite / anno</th>
+              </tr>
+            </thead>
+            <tbody id="sites-tbody"></tbody>
+          </table>
+        </div>
+        <p class="muted small" data-i18n="transparencyNote">Nota di trasparenza: i prototipi open source dell'autore sono inclusi esclusivamente come casi studio riproducibili per dimostrare la fattibilità della Classe A, senza scopo di lucro.</p>
+      </article>
 
-      <p class="muted small" data-i18n="transparencyNote">Nota di trasparenza: i prototipi open source dell'autore sono inclusi esclusivamente come casi studio riproducibili per dimostrare la fattibilità della Classe A, senza scopo di lucro.</p>
-
-      <!-- CALCOLATORE EFFETTO SCALA -->
-      <div class="scale-box" aria-labelledby="scale-title">
+      <!-- Calcolatore Effetto Scala -->
+      <article class="card" aria-labelledby="scale-title">
         <h3 id="scale-title" data-i18n="scaleTitle">Calcolatore "Effetto Scala" (1 Visita vs Scala Annuale)</h3>
         <div class="scale-controls">
           <label class="field">
@@ -117,55 +153,54 @@
             <select id="scale-site"></select>
           </label>
           <label class="field">
-            <span><span data-i18n="scaleTrafficLabel">Traffico annuo simulato:</span> <strong id="scale-traffic-val">10M</strong></span>
+            <span><span data-i18n="scaleTrafficLabel">Traffico annuo simulato:</span> <strong id="scale-traffic-val">18.5M</strong></span>
             <input type="range" id="scale-traffic" min="100000" max="500000000" step="100000" value="18500000">
           </label>
         </div>
 
         <div class="scale-grid">
-          <article class="metric-box">
-            <h4 data-i18n="scaleCurrent">Stato attuale (scala annua)</h4>
+          <div id="scale-cur-box" class="metric-box">
+            <div class="metric-head">
+              <h4 data-i18n="scaleCurrent">Stato attuale (scala annua)</h4>
+              <span id="scale-cur-nutri" class="nutri" aria-hidden="true"></span>
+            </div>
             <p id="scale-cur-co2" class="metric-big">—</p>
             <p id="scale-cur-data" class="small">—</p>
             <p id="scale-cur-visit" class="muted small">—</p>
             <p id="scale-source" class="muted small">—</p>
-          </article>
-          <article class="metric-box">
+          </div>
+          <div class="metric-box">
             <h4 data-i18n="scaleTarget">Scenario Classe A (180 Ko)</h4>
             <p id="scale-opt-co2" class="metric-big">—</p>
             <p id="scale-opt-data" class="small">—</p>
             <p id="scale-opt-visit" class="muted small">—</p>
-          </article>
-          <article class="metric-box highlight">
+          </div>
+          <div class="metric-box highlight">
             <h4 data-i18n="scaleSavings">Risparmio annuo potenziale</h4>
             <p id="scale-co2-saved" class="metric-big">—</p>
             <p id="scale-data-saved" class="small">—</p>
             <p id="scale-pct-saved" class="muted small">—</p>
-          </article>
+          </div>
         </div>
 
-        <h4 data-i18n="equivTitle">Equivalenze ADEME (Attuale → Classe A • Risparmio)</h4>
         <div class="equiv-grid" aria-live="polite">
           <div class="equiv-item">
-            <div class="eq-title" data-i18n="eqCar">km in auto termica</div>
-            <div class="eq-row"><span data-i18n="lblCurrent">Attuale</span><b id="eq-car-cur">—</b></div>
-            <div class="eq-row"><span data-i18n="lblClassA">Se Classe A</span><b id="eq-car-opt" class="grade-text-A">—</b></div>
-            <div class="eq-row eq-save"><span data-i18n="lblSaved">Risparmio</span><b id="eq-car">—</b></div>
+            <div class="eq-head"><svg class="ic" aria-hidden="true"><use href="#ic-car"/></svg><span data-i18n="eqCar">km in auto termica</span></div>
+            <strong id="eq-car" class="eq-hero-val">—</strong>
+            <div class="eq-cmp"><span data-i18n="lblCurrent">Attuale</span>: <b id="eq-car-cur">—</b> • <span data-i18n="lblClassA">Classe A</span>: <b id="eq-car-opt" class="grade-text-A">—</b></div>
           </div>
           <div class="equiv-item">
-            <div class="eq-title" data-i18n="eqFlight">voli Roma–Parigi A/R</div>
-            <div class="eq-row"><span data-i18n="lblCurrent">Attuale</span><b id="eq-flight-cur">—</b></div>
-            <div class="eq-row"><span data-i18n="lblClassA">Se Classe A</span><b id="eq-flight-opt" class="grade-text-A">—</b></div>
-            <div class="eq-row eq-save"><span data-i18n="lblSaved">Risparmio</span><b id="eq-flight">—</b></div>
+            <div class="eq-head"><svg class="ic" aria-hidden="true"><use href="#ic-plane"/></svg><span data-i18n="eqFlight">voli Roma–Parigi A/R</span></div>
+            <strong id="eq-flight" class="eq-hero-val">—</strong>
+            <div class="eq-cmp"><span data-i18n="lblCurrent">Attuale</span>: <b id="eq-flight-cur">—</b> • <span data-i18n="lblClassA">Classe A</span>: <b id="eq-flight-opt" class="grade-text-A">—</b></div>
           </div>
           <div class="equiv-item">
-            <div class="eq-title" data-i18n="eqBottle">bottiglie PET (1,5 L)</div>
-            <div class="eq-row"><span data-i18n="lblCurrent">Attuale</span><b id="eq-bottle-cur">—</b></div>
-            <div class="eq-row"><span data-i18n="lblClassA">Se Classe A</span><b id="eq-bottle-opt" class="grade-text-A">—</b></div>
-            <div class="eq-row eq-save"><span data-i18n="lblSaved">Risparmio</span><b id="eq-bottle">—</b></div>
+            <div class="eq-head"><svg class="ic" aria-hidden="true"><use href="#ic-bottle"/></svg><span data-i18n="eqBottle">bottiglie PET (1,5 L)</span></div>
+            <strong id="eq-bottle" class="eq-hero-val">—</strong>
+            <div class="eq-cmp"><span data-i18n="lblCurrent">Attuale</span>: <b id="eq-bottle-cur">—</b> • <span data-i18n="lblClassA">Classe A</span>: <b id="eq-bottle-opt" class="grade-text-A">—</b></div>
           </div>
         </div>
-      </div>
+      </article>
     </section>
 
     <!-- SEZIONE 2: SIMULATORE CITTADINO & EFFETTO CAFFÈ AL BAR -->
@@ -177,8 +212,18 @@
 
       <!-- Calcolo 1: Singola riunione -->
       <article class="card">
-        <h3 data-i18n="barTitle">A. Confronto singola riunione: Online vs Incontro al Bar</h3>
-        <p class="muted small" data-i18n="barSub">Impatto in grammi di CO₂e per una singola riunione da 30 minuti con gli stessi partecipanti.</p>
+        <div class="duel-head">
+          <div>
+            <h3 data-i18n="barTitle">A. Confronto singola riunione: Online vs Incontro al Bar</h3>
+            <p class="muted small" data-i18n="barSub">Impatto in grammi di CO₂e per una singola riunione da 30 minuti con gli stessi partecipanti.</p>
+          </div>
+          <div class="duel-icons" aria-hidden="true">
+            <span class="ic-badge"><svg class="ic"><use href="#ic-video"/></svg></span>
+            <span>vs</span>
+            <span class="ic-badge blue"><svg class="ic"><use href="#ic-coffee"/></svg></span>
+          </div>
+        </div>
+
         <div class="controls-3">
           <label class="field">
             <span><span data-i18n="barMeetings">Riunioni / settimana (30 min)</span>: <strong id="val-meetings">5</strong></span>
@@ -206,17 +251,18 @@
       <article class="card">
         <h3 data-i18n="dailyTitle">B. Bilancio annuale: Usi Quotidiani &amp; Dispositivi</h3>
         <p class="muted small" data-i18n="dailySub">Stima della tua impronta digitale complessiva su 1 anno (riunioni audio + email/social + streaming + dispositivi).</p>
+
         <div class="controls-4">
           <label class="field">
-            <span><span data-i18n="dailyEmails">Email con allegato 5 Mo / sett.</span>: <strong id="val-emails">10</strong></span>
+            <span class="lbl-ic"><svg class="ic-sm" aria-hidden="true"><use href="#ic-mail"/></svg><span data-i18n="dailyEmails">Email con allegato 5 Mo / sett.</span>: <strong id="val-emails">10</strong></span>
             <input type="range" id="in-emails" min="0" max="50" value="10">
           </label>
           <label class="field">
-            <span><span data-i18n="dailyPosts">Post video social (30s) / sett.</span>: <strong id="val-posts">3</strong></span>
+            <span class="lbl-ic"><svg class="ic-sm" aria-hidden="true"><use href="#ic-play"/></svg><span data-i18n="dailyPosts">Post video social (30s) / sett.</span>: <strong id="val-posts">3</strong></span>
             <input type="range" id="in-posts" min="0" max="30" value="3">
           </label>
           <label class="field">
-            <span><span data-i18n="dailyStreamH">Streaming video (ore/giorno)</span>: <strong id="val-stream">1.5</strong></span>
+            <span class="lbl-ic"><svg class="ic-sm" aria-hidden="true"><use href="#ic-video"/></svg><span data-i18n="dailyStreamH">Streaming video (ore/giorno)</span>: <strong id="val-stream">1.5</strong></span>
             <input type="range" id="in-stream" min="0" max="8" step="0.5" value="1.5">
           </label>
           <label class="field">
@@ -235,7 +281,7 @@
             </select>
           </label>
           <label class="field">
-            <span><span data-i18n="dailyDevices">Dispositivi posseduti (PC/Phone)</span>: <strong id="val-devices">2</strong></span>
+            <span class="lbl-ic"><svg class="ic-sm" aria-hidden="true"><use href="#ic-device"/></svg><span data-i18n="dailyDevices">Dispositivi posseduti</span>: <strong id="val-devices">2</strong></span>
             <input type="range" id="in-devices" min="1" max="8" value="2">
           </label>
           <label class="field">
@@ -249,13 +295,14 @@
           </label>
         </div>
 
+        <div id="daily-stacked" class="stacked-bar" aria-hidden="true"></div>
         <div id="daily-breakdown" class="bars-chart" aria-live="polite"></div>
 
         <div class="equiv-grid total-grid" aria-live="polite">
-          <div class="equiv-item accent"><strong id="tot-kg">—</strong><span data-i18n="totKg">kgCO₂e / anno (totale)</span></div>
-          <div class="equiv-item"><strong id="tot-car">—</strong><span data-i18n="eqCar">km in auto termica</span></div>
-          <div class="equiv-item"><strong id="tot-flight">—</strong><span data-i18n="eqFlight">voli Roma–Parigi A/R</span></div>
-          <div class="equiv-item"><strong id="tot-bottle">—</strong><span data-i18n="eqBottle">bottiglie PET (1,5 L)</span></div>
+          <div class="equiv-item accent"><strong id="tot-kg" class="eq-hero-val">—</strong><span data-i18n="totKg">kgCO₂e / anno (totale)</span></div>
+          <div class="equiv-item"><div class="eq-head"><svg class="ic" aria-hidden="true"><use href="#ic-car"/></svg><span data-i18n="eqCarPlain">km in auto termica</span></div><strong id="tot-car" class="eq-hero-val">—</strong></div>
+          <div class="equiv-item"><div class="eq-head"><svg class="ic" aria-hidden="true"><use href="#ic-plane"/></svg><span data-i18n="eqFlightPlain">voli Roma–Parigi A/R</span></div><strong id="tot-flight" class="eq-hero-val">—</strong></div>
+          <div class="equiv-item"><div class="eq-head"><svg class="ic" aria-hidden="true"><use href="#ic-bottle"/></svg><span data-i18n="eqBottlePlain">bottiglie PET (1,5 L)</span></div><strong id="tot-bottle" class="eq-hero-val">—</strong></div>
         </div>
       </article>
     </section>
@@ -263,13 +310,30 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p data-i18n="footerDisclaimer">Progetto civico indipendente e non ufficiale — Licenza MIT — Zero cookie, zero tracciamento.</p>
-      <p>
-        <span class="badge grade-A" aria-label="EcoIndex A">EcoIndex A (92/100)</span>
-        <a href="data/institutions.json" download="institutions.json" class="footer-link" data-i18n="downloadJson">Scarica Open Data (institutions.json)</a>
-      </p>
+      <div class="footer-brand">
+        <img src="img/icon.svg" width="22" height="22" alt="" aria-hidden="true" class="footer-logo">
+        <p>
+          <span data-i18n="footerDisclaimer">Progetto civico indipendente e non ufficiale — Licenza MIT — Zero cookie.</span>
+          <span data-i18n="footerBy">Di</span>
+          <a href="https://gvincenzi.github.io/" target="_blank" rel="noopener noreferrer" class="footer-link">Giuseppe Vincenzi</a>
+        </p>
+      </div>
+      <div class="footer-eco">
+        <span>EcoIndex</span>
+        <span class="nutri nutri-A" data-g="A" title="EcoIndex A (92/100)" aria-label="EcoIndex A (92/100)"></span>
+      </div>
     </div>
   </footer>
+
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="app-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-head">
+      <h2 id="drawer-title">—</h2>
+      <button type="button" id="btn-drawer-close" class="icon-btn" aria-label="Chiudi">✕</button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
 
   <script src="js/i18n.js"></script>
   <script src="js/app.js"></script>
