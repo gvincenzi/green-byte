@@ -28,7 +28,7 @@
     <symbol id="ic-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
     <symbol id="ic-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></symbol>
     <symbol id="ic-device" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="12" rx="2"/><line x1="2" y1="19" x2="22" y2="19"/></symbol>
-  </svg>
+ </svg>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -63,6 +63,7 @@
     <nav class="container main-nav" aria-label="Navigazione principale">
       <button type="button" class="nav-btn active" data-tab="observatory" data-i18n="navObs" aria-current="page">Osservatorio Istituzionale</button>
       <button type="button" class="nav-btn" data-tab="simulator" data-i18n="navSim">Simulatore Cittadino</button>
+      <button type="button" class="nav-btn" data-tab="room" data-i18n="navRoom">Il Paradosso della Stanza</button>
     </nav>
   </header>
 
@@ -205,6 +206,7 @@
 
     <!-- SEZIONE 2: SIMULATORE CITTADINO & EFFETTO CAFFÈ AL BAR -->
     <section id="simulator" aria-labelledby="sim-title" hidden>
+      <template id="tpl-simulator">
       <div class="sim-intro">
         <h2 id="sim-title" data-i18n="simTitle">2. Simulatore Cittadino &amp; "Effetto Caffè al Bar"</h2>
         <p class="muted" data-i18n="simDesc">Due strumenti indipendenti basati sui fattori Base Empreinte® ADEME &amp; ISPRA.</p>
@@ -305,6 +307,121 @@
           <div class="equiv-item"><div class="eq-head"><svg class="ic" aria-hidden="true"><use href="#ic-bottle"/></svg><span data-i18n="eqBottlePlain">bottiglie PET (1,5 L)</span></div><strong id="tot-bottle" class="eq-hero-val">—</strong></div>
         </div>
       </article>
+      </template>
+    </section>
+
+    <!-- SEZIONE 3: IL PARADOSSO DELLA STANZA -->
+    <section id="room" aria-labelledby="room-title" hidden>
+      <template id="tpl-room">
+      <div class="sim-intro">
+        <span class="hero-kicker" data-i18n="roomKicker">INFRASTRUTTURA &amp; ROUTING FISICO</span>
+        <h2 id="room-title" data-i18n="roomTitle">3. Il Paradosso della Stanza: 2 metri reali, migliaia di km in rete</h2>
+        <p class="muted" data-i18n="roomDesc">Due persone sono sedute nella stessa stanza a 2 metri di distanza. Osserva il viaggio fisico reale compiuto da un messaggio o da un file attraverso cavi sottomarini e data center.</p>
+      </div>
+
+      <article class="card">
+        <div class="room-controls">
+          <label class="field">
+            <span data-i18n="roomCityLabel">Città della stanza</span>
+            <select id="room-city"></select>
+          </label>
+
+          <label class="field">
+            <span data-i18n="roomSenderLabel">Servizio Mittente</span>
+            <select id="room-sender"></select>
+          </label>
+
+          <label class="field">
+            <span data-i18n="roomReceiverLabel">Servizio Destinatario</span>
+            <select id="room-receiver"></select>
+          </label>
+        </div>
+
+        <div class="room-pills-row">
+          <div class="room-pill-block">
+            <span data-i18n="roomContentLabel">Contenuto inviato</span>
+            <div class="pill-group" id="room-content-group" role="group" aria-label="Contenuto">
+              <button type="button" class="pill" data-val="text" data-i18n="roomTypeText">Solo testo (~10 Ko)</button>
+              <button type="button" class="pill active" data-val="photo" data-i18n="roomTypePhoto">Foto HD (~2 Mo)</button>
+              <button type="button" class="pill" data-val="video" data-i18n="roomTypeVideo">Video 30s (~15 Mo)</button>
+            </div>
+          </div>
+
+          <div class="room-pill-block">
+            <span data-i18n="roomNetworkLabel">Rete locale usata</span>
+            <div class="pill-group" id="room-network-group" role="group" aria-label="Rete">
+              <button type="button" class="pill active" data-val="1" data-i18n="roomNetWifi">Wi-Fi / Fibra (1x)</button>
+              <button type="button" class="pill" data-val="2.2" data-i18n="roomNetMobile">Rete Mobile 4G/5G (2,2x)</button>
+            </div>
+          </div>
+        </div>
+
+        <p id="room-interop-note" class="interop-note" hidden></p>
+
+        <!-- Mappa Vettoriale Geo-Schematica Europa - Atlantico - Nord America -->
+        <div class="room-map-wrap">
+          <div class="room-map-hud">
+            <span class="hud-badge" data-i18n="roomMapBadgeReal">Distanza reale: 2 m</span>
+            <div class="hud-legend">
+              <span class="leg-item leg-room" data-i18n="roomMapLegendRoom">La Stanza</span>
+              <span class="leg-item leg-ixp" data-i18n="roomMapLegendIxp">Hub IXP</span>
+              <span class="leg-item leg-dc" data-i18n="roomMapLegendDc">Data Center</span>
+            </div>
+          </div>
+
+          <svg id="room-svg" class="room-svg" viewBox="0 0 720 300" role="img" aria-label="Mappa del routing fisico del messaggio">
+            <!-- Griglia sobria -->
+            <path class="map-grid" d="M0 75h720M0 150h720M0 225h720M180 0v300M360 0v300M540 0v300"/>
+            <!-- Nord America stilizzato -->
+            <path class="map-land" d="M40,55 L175,45 L215,88 L192,155 L145,215 L105,235 L78,185 L42,130 Z"/>
+            <!-- Europa stilizzata (UK + Continente + Penisola Iberica/Italiana) -->
+            <path class="map-land" d="M420,95 L445,82 L455,112 L430,118 Z M462,115 L525,65 L615,52 L672,95 L665,175 L610,192 L588,242 L565,238 L552,192 L505,196 L458,215 L445,182 L472,145 Z"/>
+            <!-- Cavi sottomarini atlantici di sfondo -->
+            <path class="map-cable-hint" d="M185,135 Q325,110 465,135 M180,150 Q325,165 460,185"/>
+            <text x="325" y="275" text-anchor="middle" class="map-sublabel">Oceano Atlantico / Océan Atlantique</text>
+
+            <!-- Percorsi dinamici -->
+            <path id="room-route-bg" class="map-route-bg" d=""/>
+            <path id="room-route-anim" class="map-route-anim animating" d=""/>
+
+            <!-- Marker dinamici (aggiornati via JS: max 3-4 nodi per tenere il DOM ultra-leggero) -->
+            <g id="room-nodes-layer"></g>
+          </svg>
+        </div>
+
+        <!-- Metriche Didattiche -->
+        <div class="scale-grid" aria-live="polite">
+          <div class="metric-box highlight">
+            <h4 data-i18n="roomMetricReal">Distanza fisica reale</h4>
+            <p class="metric-big" data-i18n="roomRealVal">2 metri</p>
+            <p id="room-real-sub" class="small">—</p>
+          </div>
+          <div class="metric-box">
+            <h4 data-i18n="roomMetricDigital">Distanza digitale percorsa</h4>
+            <p id="room-digital-val" class="metric-big">—</p>
+            <p id="room-digital-sub" class="small">—</p>
+          </div>
+          <div class="metric-box">
+            <h4 data-i18n="roomMetricHops">Salti (Hops) &amp; Data Center</h4>
+            <p id="room-hops-val" class="metric-big">—</p>
+            <p id="room-hops-sub" class="small">—</p>
+          </div>
+          <div class="metric-box">
+            <h4 data-i18n="roomMetricCo2">Impatto stimato (ADEME/ISPRA)</h4>
+            <p id="room-co2-val" class="metric-big">—</p>
+            <p id="room-co2-sub" class="small">—</p>
+            <p id="room-co2-equiv" class="room-equiv">—</p>
+          </div>
+        </div>
+
+        <div class="route-steps-wrap">
+          <p class="route-steps-title" data-i18n="roomStepsTitle">Percorso fisico del pacchetto dati:</p>
+          <div id="room-steps" class="route-steps" aria-live="polite"></div>
+        </div>
+
+        <p id="room-pedagogy" class="pedagogy-box" aria-live="polite"></p>
+      </article>
+    </template>
     </section>
   </main>
 

@@ -6,6 +6,7 @@
   const BASELINE = { weightKb: 180, co2PerVisit: 1.20 };
   const ADEME = {
     carGPerKm: 200,
+    tgvGPerKm: 2,
     flightKgRoundTrip: 340,
     bottleG: 160,
     espressoG: 35,
@@ -32,10 +33,65 @@
     streamNetwork: 1,
     devices: 2,
     lifespan: 3,
-    activeDrawer: null
+    activeDrawer: null,
+    roomCityId: "roma",
+    roomCityEdited: false,
+    roomSender: "libero",
+    roomReceiver: "gmail",
+    roomContent: "photo",
+    roomNetwork: 1,
   };
 
+    const ROOM_CITIES = [
+    { id: "roma", it: "Roma", fr: "Rome", x: 572, y: 205, ixp: "MIX Milano", ixpX: 552, ixpY: 175, ixpKm: 480 },
+    { id: "milano", it: "Milano", fr: "Milan", x: 552, y: 175, ixp: "MIX Milano", ixpX: 552, ixpY: 175, ixpKm: 25 },
+    { id: "torino", it: "Torino", fr: "Turin", x: 536, y: 178, ixp: "MIX Milano", ixpX: 552, ixpY: 175, ixpKm: 140 },
+    { id: "napoli", it: "Napoli", fr: "Naples", x: 584, y: 218, ixp: "MIX Milano", ixpX: 552, ixpY: 175, ixpKm: 660 },
+    { id: "paris", it: "Parigi", fr: "Paris", x: 500, y: 142, ixp: "France-IX Paris", ixpX: 500, ixpY: 142, ixpKm: 20 },
+    { id: "lyon", it: "Lione", fr: "Lyon", x: 515, y: 165, ixp: "France-IX Paris", ixpX: 500, ixpY: 142, ixpKm: 400 },
+    { id: "marseille", it: "Marsiglia", fr: "Marseille", x: 520, y: 185, ixp: "France-IX Paris", ixpX: 500, ixpY: 142, ixpKm: 660 },
+    { id: "zurich", it: "Zurigo", fr: "Zurich", x: 542, y: 158, ixp: "SwissIX Zurich", ixpX: 542, ixpY: 158, ixpKm: 15 },
+    { id: "bruxelles", it: "Bruxelles", fr: "Bruxelles", x: 512, y: 124, ixp: "BNIX Bruxelles", ixpX: 512, ixpY: 124, ixpKm: 20 },
+    { id: "madrid", it: "Madrid", fr: "Madrid", x: 468, y: 202, ixp: "ESPANIX Madrid", ixpX: 468, ixpY: 202, ixpKm: 20 },
+    { id: "berlin", it: "Berlino", fr: "Berlin", x: 575, y: 122, ixp: "DE-CIX Frankfurt", ixpX: 548, ixpY: 138, ixpKm: 420 },
+    { id: "london", it: "Londra", fr: "Londres", x: 448, y: 108, ixp: "LINX London", ixpX: 448, ixpY: 108, ixpKm: 20 }
+  ];
+
+  const ROOM_FALLBACK_HUB = {
+    ixp: "DE-CIX / Hub UE",
+    x: 530,
+    y: 150,
+    ixpX: 545,
+    ixpY: 142,
+    ixpKm: 320
+  };
+
+  const ROOM_PROVIDERS = {
+    gmail:     { name: "Gmail (Google)", group: "usa", region: "USA", hub: "Data Center USA (Virginia)", x: 175, y: 145, kmFromEu: 6800, dcFactor: 1.25, overhead: 1.15, closed: false, local: false },
+    outlook:   { name: "Outlook / Hotmail", group: "usa", region: "USA", hub: "Data Center USA (East Coast)", x: 185, y: 132, kmFromEu: 6600, dcFactor: 1.25, overhead: 1.15, closed: false, local: false },
+    yahoo:     { name: "Yahoo Mail", group: "usa", region: "USA", hub: "Data Center USA (East)", x: 165, y: 155, kmFromEu: 6900, dcFactor: 1.3, overhead: 1.15, closed: false, local: false },
+    orange:    { name: "Orange / Laposte (FR)", group: "eu", region: "EU", hub: "Data Center Francia", x: 502, y: 146, kmFromEu: 350, dcFactor: 0.72, overhead: 1.1, closed: false, local: false },
+    libero:    { name: "Libero / Aruba (IT)", group: "eu", region: "EU", hub: "Data Center Italia", x: 558, y: 182, kmFromEu: 380, dcFactor: 0.95, overhead: 1.1, closed: false, local: false },
+    proton:    { name: "Proton Mail (CH)", group: "eu", region: "EU", hub: "Data Center Svizzera", x: 542, y: 158, kmFromEu: 420, dcFactor: 0.65, overhead: 1.15, closed: false, local: false },
+    meta:      { name: "WhatsApp / Instagram (Meta)", group: "social", region: "USA", hub: "Server Meta (USA)", x: 170, y: 140, kmFromEu: 6850, dcFactor: 1.3, overhead: 1.35, closed: true, local: false },
+    telegram:  { name: "Telegram", group: "social", region: "EU", hub: "Server Telegram (UE / Cloud)", x: 522, y: 122, kmFromEu: 750, dcFactor: 0.95, overhead: 1.25, closed: true, local: false },
+    tiktok:    { name: "TikTok", group: "social", region: "USA", hub: "Server TikTok (USA / Global)", x: 155, y: 148, kmFromEu: 7400, dcFactor: 1.35, overhead: 1.45, closed: true, local: false },
+    local:     { name: "local", group: "local", region: "LOCAL", hub: "Bluetooth / Wi-Fi Direct", x: 0, y: 0, kmFromEu: 0, dcFactor: 0.02, overhead: 1.0, closed: true, local: true }
+  };
+
+  const ROOM_CONTENT_MB = { text: 0.01, photo: 2.0, video: 15.0 };
+
   const $ = (id) => document.getElementById(id);
+
+  let simInitialized = false;
+  let roomInitialized = false;
+
+  function mountTemplate(sectionId, tplId) {
+    const sec = $(sectionId);
+    const tpl = $(tplId);
+    if (sec && tpl) sec.appendChild(tpl.content.cloneNode(true));
+  }
+
 
   function loadPrefs() {
     try {
@@ -105,7 +161,15 @@
 
     renderTable();
     renderScale();
-    renderSimulator();
+    
+    if(simInitialized) {
+      renderSimulator();
+    }
+
+    if (roomInitialized) {
+      populateRoomSelects();
+      renderRoom();
+    }
   }
 
   function applyFilters() {
@@ -227,6 +291,89 @@
     $("eq-bottle").textContent = fmtNum(totalSavedG / ADEME.bottleG, 0);
   }
 
+  function bindSimulatorEvents(){
+    const simInputs = [
+      ["in-meetings", "meetings"],
+      ["in-participants", "participants"],
+      ["in-transport", "transport"],
+      ["in-emails", "emails"],
+      ["in-posts", "posts"],
+      ["in-stream", "streamHours"],
+      ["in-quality", "streamQuality"],
+      ["in-network", "streamNetwork"],
+      ["in-devices", "devices"],
+      ["in-lifespan", "lifespan"]
+    ];
+    simInputs.forEach(([id, key]) => {
+      const el = $(id);
+      if (!el) return;
+      el.value = state[key];
+      if (el.tagName === "SELECT" && el.selectedIndex === -1) {
+        el.selectedIndex = 0;
+        state[key] = Number(el.value);
+      }
+      el.addEventListener("input", (e) => {
+        state[key] = Number(e.target.value);
+        savePrefs();
+        renderSimulator();
+      });
+    });
+  }
+
+  function bindRoomEvents(){
+    // Eventi Sezione 3: Il Paradosso della Stanza
+    const roomCityEl = $("room-city");
+    if (roomCityEl) {
+      roomCityEl.addEventListener("change", (e) => {
+        state.roomCityId = e.target.value;
+        state.roomCityEdited = true;
+        renderRoom(true);
+      });
+    }
+
+    const syncProviders = (changedSide) => {
+      const sVal = $("room-sender").value;
+      const rVal = $("room-receiver").value;
+      const changedVal = changedSide === "sender" ? sVal : rVal;
+      const prov = ROOM_PROVIDERS[changedVal];
+
+      if (prov && prov.closed) {
+        $("room-sender").value = changedVal;
+        $("room-receiver").value = changedVal;
+      } else {
+        // Se l'altro lato era su un sistema chiuso/locale, portalo su un provider interoperabile
+        const otherEl = $(changedSide === "sender" ? "room-receiver" : "room-sender");
+        if (ROOM_PROVIDERS[otherEl.value]?.closed) {
+          otherEl.value = changedSide === "sender" ? "gmail" : "libero";
+        }
+      }
+      state.roomSender = $("room-sender").value;
+      state.roomReceiver = $("room-receiver").value;
+      renderRoom(true);
+    };
+
+    if ($("room-sender")) $("room-sender").addEventListener("change", () => syncProviders("sender"));
+    if ($("room-receiver")) $("room-receiver").addEventListener("change", () => syncProviders("receiver"));
+
+    document.querySelectorAll("#room-content-group .pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#room-content-group .pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.roomContent = btn.dataset.val;
+        renderRoom(true);
+      });
+    });
+
+    document.querySelectorAll("#room-network-group .pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#room-network-group .pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.roomNetwork = Number(btn.dataset.val);
+        renderRoom(true);
+      });
+    });
+  }
+
   function renderSimulator() {
     const n = state.participants;
     const m = state.meetings;
@@ -310,10 +457,250 @@
     $("tot-bottle").textContent = fmtNum(totalG / ADEME.bottleG, 0);
   }
 
-  function switchTab(tabId) {
-    const valid = tabId === "simulator" ? "simulator" : "observatory";
+  function populateRoomSelects() {
+    const citySel = $("room-city");
+    if (citySel) {
+      citySel.innerHTML = ROOM_CITIES
+        .map((c) => `<option value="${c.id}">${state.lang === "fr" ? c.fr : c.it}</option>`)
+        .join("");
+      if (!state.roomCityEdited) {
+        state.roomCityId = state.lang === "fr" ? "paris" : "roma";
+      }
+      citySel.value = state.roomCityId;
+    }
+
+    const groups = [
+      { key: "usa", label: t("roomGrpUsa"), items: ["gmail", "outlook", "yahoo"] },
+      { key: "eu", label: t("roomGrpEu"), items: ["orange", "libero", "proton"] },
+      { key: "social", label: t("roomGrpSocial"), items: ["meta", "telegram", "tiktok"] },
+      { key: "local", label: t("roomGrpLocal"), items: ["local"] }
+    ];
+
+    const html = groups.map((g) => {
+      const opts = g.items.map((id) => {
+        const label = id === "local" ? t("roomOptLocal") : ROOM_PROVIDERS[id].name;
+        return `<option value="${id}">${label}</option>`;
+      }).join("");
+      return `<optgroup label="${g.label}">${opts}</optgroup>`;
+    }).join("");
+
+    ["room-sender", "room-receiver"].forEach((id, idx) => {
+      const sel = $(id);
+      if (!sel) return;
+      sel.innerHTML = html;
+      sel.value = idx === 0 ? state.roomSender : state.roomReceiver;
+    });
+  }
+
+  function resolveRoomCity(cityId) {
+    const found = ROOM_CITIES.find((c) => c.id === cityId) || ROOM_CITIES[0];
+    return {
+      name: state.lang === "fr" ? found.fr : found.it,
+      ...found
+    };
+  }
+
+  function renderRoom(retriggerAnim = false) {
+    if (!$("room-svg")) return;
+
+    const citySel = $("room-city");
+    if (citySel) {
+      if (!state.roomCityEdited) {
+        state.roomCityId = state.lang === "fr" ? "paris" : "roma";
+      }
+      citySel.value = state.roomCityId;
+    }
+
+    const city = resolveRoomCity(state.roomCityId);
+    const snd = ROOM_PROVIDERS[state.roomSender] || ROOM_PROVIDERS.libero;
+    const rcv = ROOM_PROVIDERS[state.roomReceiver] || ROOM_PROVIDERS.gmail;
+    const isLocal = snd.local || rcv.local;
+    const isUsa = !isLocal && (snd.region === "USA" || rcv.region === "USA");
+
+    // Micro-testo interoperabilità
+    const interopEl = $("room-interop-note");
+    if (isLocal) {
+      interopEl.textContent = t("roomInteropLocal");
+      interopEl.hidden = false;
+    } else if (snd.closed || rcv.closed) {
+      interopEl.textContent = t("roomInteropSocial");
+      interopEl.hidden = false;
+    } else {
+      interopEl.hidden = true;
+    }
+
+    // Calcolo percorso, distanza km, salti e tappe
+    let pathD = "";
+    let totalKm = 0;
+    let hops = 0;
+    let dcs = 0;
+    const steps = [{ label: t("roomStepRoom", { city: city.name }), type: "room" }];
+    const nodes = [{ x: city.x, y: city.y, label: city.name, sub: "2 m", type: "room" }];
+
+    if (isLocal) {
+      // Arco diretto di 2 metri attorno alla stanza
+      pathD = `M ${city.x - 10},${city.y} A 12,12 0 1,1 ${city.x + 10},${city.y} A 12,12 0 1,1 ${city.x - 10},${city.y}`;
+      totalKm = 0;
+      hops = 1;
+      dcs = 0;
+      steps.push({ label: "Bluetooth / Wi-Fi Direct (2 m)", type: "room" });
+      steps.push({ label: t("roomStepRoom", { city: city.name }), type: "room" });
+    } else {
+      // Da stanza -> IXP locale
+      const pts = [`M ${city.x},${city.y}`];
+      const hasDistinctIxp = Math.hypot(city.x - city.ixpX, city.y - city.ixpY) > 6;
+      if (hasDistinctIxp) {
+        pts.push(`L ${city.ixpX},${city.ixpY}`);
+        nodes.push({ x: city.ixpX, y: city.ixpY, label: city.ixp, sub: "IXP", type: "ixp" });
+      }
+      steps.push({ label: city.ixp, type: "ixp" });
+
+      if (snd.name === rcv.name) {
+        // Stesso provider (es. Gmail -> Gmail o WhatsApp -> WhatsApp)
+        if (isUsa) {
+          pts.push(`Q 325,115 ${rcv.x},${rcv.y}`);
+          steps.push({ label: t("roomStepCable"), type: "cable" });
+        } else {
+          pts.push(`L ${rcv.x},${rcv.y}`);
+        }
+        steps.push({ label: rcv.hub, type: "dc" });
+        nodes.push({ x: rcv.x, y: rcv.y, label: rcv.hub, sub: rcv.region, type: "dc" });
+        if (isUsa) steps.push({ label: t("roomStepCable"), type: "cable" });
+        totalKm = (city.ixpKm + rcv.kmFromEu) * 2;
+        hops = isUsa ? 14 : 7;
+        dcs = 1;
+      } else {
+        // Due provider diversi (es. Libero IT -> Gmail USA)
+        pts.push(`L ${snd.x},${snd.y}`);
+        steps.push({ label: snd.hub, type: "dc" });
+        nodes.push({ x: snd.x, y: snd.y, label: snd.hub, sub: snd.region, type: "dc" });
+
+        if (snd.region !== rcv.region) {
+          pts.push(`Q 325,120 ${rcv.x},${rcv.y}`);
+          steps.push({ label: t("roomStepCable"), type: "cable" });
+        } else {
+          pts.push(`L ${rcv.x},${rcv.y}`);
+        }
+        steps.push({ label: rcv.hub, type: "dc" });
+        nodes.push({ x: rcv.x, y: rcv.y, label: rcv.hub, sub: rcv.region, type: "dc" });
+
+        if (rcv.region === "USA") steps.push({ label: t("roomStepCable"), type: "cable" });
+        totalKm = (city.ixpKm * 2) + snd.kmFromEu + rcv.kmFromEu + (isUsa ? 6800 : 350);
+        hops = isUsa ? 18 : 10;
+        dcs = 2;
+      }
+
+      steps.push({ label: city.ixp, type: "ixp" });
+      steps.push({ label: t("roomStepRoom", { city: city.name }), type: "room" });
+      pathD = pts.join(" ");
+    }
+
+    // Aggiornamento SVG
+    const bgPath = $("room-route-bg");
+    const animPath = $("room-route-anim");
+    bgPath.setAttribute("d", pathD);
+    animPath.setAttribute("d", pathD);
+    animPath.className.baseVal = `map-route-anim animating${isUsa ? " is-usa" : isLocal ? " is-local" : ""}`;
+
+    if (retriggerAnim) {
+      animPath.classList.remove("animating");
+      void animPath.getBoundingClientRect();
+      animPath.classList.add("animating");
+    }
+
+    const nodesLayer = $("room-nodes-layer");
+    nodesLayer.innerHTML = nodes.map((n, idx) => {
+      const fill = n.type === "room" ? "#15803d" : n.type === "ixp" ? "#0f766e" : "#ea580c";
+      const r = n.type === "room" ? 6.5 : 5;
+      const dy = n.type === "dc" && n.x < 300 ? -12 : (idx % 2 === 0 ? -11 : 18);
+      const anchor = n.x < 220 ? "start" : (n.x > 610 ? "end" : "middle");
+      return `
+        <g>
+          ${n.type === "room" ? `<circle class="map-pulse active" cx="${n.x}" cy="${n.y}" r="10"/>` : ""}
+          <circle cx="${n.x}" cy="${n.y}" r="${r}" fill="${fill}" stroke="#ffffff" stroke-width="2"/>
+          <text x="${n.x}" y="${n.y + dy}" text-anchor="${anchor}" class="map-label">${n.label}</text>
+        </g>`;
+    }).join("");
+
+    // Calcolo impatto gCO2e (ADEME/ISPRA: base peso + rete * 2.2x + mix DC/overhead)
+    const mb = ROOM_CONTENT_MB[state.roomContent] || 2.0;
+    const netMult = state.roomNetwork;
+    // Fattore base ADEME per trasferimento + storage breve: ~0.9 gCO2e/Mo su Wi-Fi + ~0.04 g base per transazione
+    const baseCloudG = (mb * 0.9 + 0.04) * netMult;
+    const avgDcFactor = isLocal ? 0.02 : (snd.dcFactor + rcv.dcFactor) / 2;
+    const avgOverhead = isLocal ? 1 : Math.max(snd.overhead, rcv.overhead);
+    const co2G = isLocal
+      ? (mb * 0.015 + 0.005)
+      : baseCloudG * avgDcFactor * avgOverhead * (isUsa ? 1.15 : 1.0);
+
+    // Benchmark peggiore (USA + video/foto su stessa rete) per calcolare il risparmio
+    const usaRefG = (mb * 0.9 + 0.04) * netMult * 1.3 * 1.25 * 1.15;
+    const savePct = isLocal
+      ? Math.max(98, Math.min(99.9, 100 - (co2G / usaRefG) * 100))
+      : Math.max(0, Math.round((1 - co2G / usaRefG) * 100));
+
+    // Output metriche
+    $("room-real-sub").textContent = t("roomRealSub", { city: city.name });
+    $("room-digital-val").textContent = `${fmtNum(totalKm)} km`;
+    if (isLocal) {
+      $("room-digital-sub").textContent = t("roomDigitalZeroSub");
+      $("room-hops-val").textContent = `1 hop • 0 DC`;
+      $("room-hops-sub").textContent = t("roomHopsLocalSub");
+    } else {
+      const mult = fmtNum(Math.round((totalKm * 1000) / 2));
+      $("room-digital-sub").textContent = t("roomDigitalSub", { mult: `${mult}×` });
+      $("room-hops-val").textContent = t("roomHopsVal", { hops, dcs });
+      $("room-hops-sub").textContent = t("roomHopsSub", { ixp: city.ixp });
+    }
+
+    $("room-co2-val").textContent = `${fmtNum(co2G, co2G < 0.1 ? 3 : 2)} gCO₂e`;
+    $("room-co2-sub").textContent = isUsa
+      ? t("roomCo2ExtraUsa")
+      : t("roomCo2SaveLocal", { pct: fmtNum(savePct, isLocal ? 1 : 0) });
+
+    const fmtDist = (meters) => (meters < 1000
+      ? `${fmtNum(meters, meters < 10 ? 1 : 0)} m`
+      : `${fmtNum(meters / 1000, meters < 10000 ? 1 : 0)} km`);
+
+    const carMeters = (co2G / ADEME.carGPerKm) * 1000;
+    const tgvMeters = (co2G / ADEME.tgvGPerKm) * 1000;
+    $("room-co2-equiv").textContent = t("roomCo2Equiv", {
+      car: fmtDist(carMeters),
+      tgv: fmtDist(tgvMeters)
+    });
+
+    $("room-steps").textContent = steps.map((s) => s.label).join("  →  ");
+
+    const pedKey = isLocal ? "roomPedagogyLocal" : isUsa ? "roomPedagogyUsa" : "roomPedagogyEu";
+    $("room-pedagogy").textContent = t(pedKey, {
+      city: city.name,
+      ixp: city.ixp,
+      km: fmtNum(totalKm)
+    });
+  }
+
+  function switchTab(tabId) {  
+    const valid = ["observatory", "simulator", "room"].includes(tabId) ? tabId : "observatory";
     $("observatory").hidden = valid !== "observatory";
     $("simulator").hidden = valid !== "simulator";
+    if ($("room")) $("room").hidden = valid !== "room";
+
+    if (valid === "simulator" && !simInitialized) {
+      simInitialized = true;
+      mountTemplate("simulator", "tpl-simulator");
+      bindSimulatorEvents();
+      renderSimulator();
+      applyI18n();
+    }
+
+    if (valid === "room" && !roomInitialized) {
+      roomInitialized = true;
+      mountTemplate("room", "tpl-room");
+      bindRoomEvents();
+      populateRoomSelects();
+      renderRoom();
+      applyI18n();
+    }
 
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       const isAct = btn.dataset.tab === valid;
@@ -393,32 +780,7 @@
       renderScale();
     });
 
-    const simInputs = [
-      ["in-meetings", "meetings"],
-      ["in-participants", "participants"],
-      ["in-transport", "transport"],
-      ["in-emails", "emails"],
-      ["in-posts", "posts"],
-      ["in-stream", "streamHours"],
-      ["in-quality", "streamQuality"],
-      ["in-network", "streamNetwork"],
-      ["in-devices", "devices"],
-      ["in-lifespan", "lifespan"]
-    ];
-    simInputs.forEach(([id, key]) => {
-      const el = $(id);
-      if (!el) return;
-      el.value = state[key];
-      if (el.tagName === "SELECT" && el.selectedIndex === -1) {
-        el.selectedIndex = 0;
-        state[key] = Number(el.value);
-      }
-      el.addEventListener("input", (e) => {
-        state[key] = Number(e.target.value);
-        savePrefs();
-        renderSimulator();
-      });
-    });
+    
 
     $("btn-export-json").addEventListener("click", () => {
       downloadFile(JSON.stringify(state.filtered, null, 2), "green-byte-export.json", "application/json");

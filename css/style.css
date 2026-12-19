@@ -406,3 +406,252 @@ td a:hover { text-decoration: underline; }
 .drawer-body p, .drawer-body li { font-size: 0.88rem; color: var(--text); margin: 0 0 8px; }
 .drawer-body ul { padding-left: 18px; margin: 0 0 12px; }
 .drawer-body a { color: var(--primary); font-weight: 600; }
+
+/* === SEZIONE 3: IL PARADOSSO DELLA STANZA === */
+.room-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.room-equiv {
+  margin: 6px 0 0;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.field input[type="text"] {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-alt);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+.field input[type="text"]:focus,
+.field select:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.room-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  align-items: flex-end;
+  margin-bottom: 14px;
+}
+
+.room-pill-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 12px;
+  background: var(--primary);
+  color: var(--bg);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(20, 83, 45, 0.22);
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.btn-primary:hover { transform: translateY(-1px); opacity: 0.94; }
+.btn-primary:active { transform: translateY(0); }
+
+.interop-note {
+  background: var(--surface-alt);
+  border-left: 3px solid var(--accent);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.84rem;
+  color: var(--text);
+  margin: 0 0 16px;
+}
+
+/* Mappa SVG Geo-Schematica */
+.room-map-wrap {
+  position: relative;
+  background: radial-gradient(circle at 55% 45%, var(--primary-soft) 0%, var(--surface-alt) 85%);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.room-map-hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.8rem;
+}
+.hud-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+.hud-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.leg-item::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+.leg-room::before { background: #15803d; }
+.leg-ixp::before { background: #0f766e; }
+.leg-dc::before { background: #ea580c; }
+
+.dot-room { background: #15803d; }
+.dot-ixp { background: #0f766e; }
+.dot-dc { background: #ea580c; }
+
+.room-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 330px;
+}
+.map-grid { stroke: var(--border); stroke-width: 0.7; opacity: 0.55; }
+.map-land {
+  fill: var(--surface);
+  stroke: var(--border);
+  stroke-width: 1.5;
+}
+.map-cable-hint {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+  opacity: 0.45;
+}
+.map-route-bg {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.22;
+}
+.map-route-anim {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 10 10;
+}
+.map-route-anim.is-usa { stroke: #ea580c; }
+.map-route-anim.is-local { stroke: #15803d; stroke-dasharray: 4 4; }
+
+.map-route-anim.animating {
+  animation: routeDash 1.4s linear infinite;
+}
+
+@keyframes routeDash {
+  from { stroke-dashoffset: 40; }
+  to { stroke-dashoffset: 0; }
+}
+
+.map-pulse {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.map-pulse.active {
+  animation: radarPulse 2s ease-out infinite;
+}
+@keyframes radarPulse {
+  0% { transform: scale(0.7); opacity: 0.85; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+.map-label {
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--text);
+}
+.map-sublabel {
+  font-family: var(--font);
+  font-size: 9.5px;
+  font-weight: 600;
+  fill: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-route-anim.animating,
+  .map-pulse.active {
+    animation: none;
+  }
+  .map-route-anim { stroke-dasharray: none; }
+}
+
+/* Tappe del percorso (pillole visive) */
+.route-steps-wrap {
+  margin: 14px 0 6px;
+}
+.route-steps-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+.route-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem; 
+  font-weight: 600; 
+  color: var(--text);
+}
+.step-chip {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 16px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.step-chip.is-room { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+.step-chip.is-dc { border-color: #ea580c; color: #ea580c; }
+.step-arrow { color: var(--muted); font-weight: 700; font-size: 0.85rem; }
+
