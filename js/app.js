@@ -580,17 +580,37 @@
       animPath.classList.add("animating");
     }
 
-    const nodesLayer = $("room-nodes-layer");
-    nodesLayer.innerHTML = nodes.map((n, idx) => {
+        const nodesLayer = $("room-nodes-layer");
+    nodesLayer.innerHTML = nodes.map((n) => {
       const fill = n.type === "room" ? "#15803d" : n.type === "ixp" ? "#0f766e" : "#ea580c";
       const r = n.type === "room" ? 6.5 : 5;
-      const dy = n.type === "dc" && n.x < 300 ? -12 : (idx % 2 === 0 ? -11 : 18);
-      const anchor = n.x < 220 ? "start" : (n.x > 610 ? "end" : "middle");
+      let dx = 0;
+      let dy = -11;
+      let anchor = "middle";
+
+      if (n.type === "room") {
+        dy = 18;
+        dx = n.x > 560 ? -6 : 6;
+        anchor = n.x > 560 ? "end" : "start";
+      } else if (n.type === "ixp") {
+        dx = -10;
+        dy = 3;
+        anchor = "end";
+      } else if (n.x < 300) {
+        dx = 0;
+        dy = -12;
+        anchor = "start";
+      } else {
+        dx = 8;
+        dy = -10;
+        anchor = "start";
+      }
+
       return `
         <g>
           ${n.type === "room" ? `<circle class="map-pulse active" cx="${n.x}" cy="${n.y}" r="10"/>` : ""}
           <circle cx="${n.x}" cy="${n.y}" r="${r}" fill="${fill}" stroke="#ffffff" stroke-width="2"/>
-          <text x="${n.x}" y="${n.y + dy}" text-anchor="${anchor}" class="map-label">${n.label}</text>
+          <text x="${n.x + dx}" y="${n.y + dy}" text-anchor="${anchor}" class="map-label">${n.label}</text>
         </g>`;
     }).join("");
 

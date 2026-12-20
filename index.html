@@ -364,10 +364,8 @@
           <svg id="room-svg" class="room-svg" viewBox="0 0 720 300" role="img" aria-label="Mappa del routing fisico del messaggio">
             <!-- Griglia sobria -->
             <path class="map-grid" d="M0 75h720M0 150h720M0 225h720M180 0v300M360 0v300M540 0v300"/>
-            <!-- Nord America stilizzato -->
-            <path class="map-land" d="M40,55 L175,45 L215,88 L192,155 L145,215 L105,235 L78,185 L42,130 Z"/>
-            <!-- Europa stilizzata (UK + Continente + Penisola Iberica/Italiana) -->
-            <path class="map-land" d="M420,95 L445,82 L455,112 L430,118 Z M462,115 L525,65 L615,52 L672,95 L665,175 L610,192 L588,242 L565,238 L552,192 L505,196 L458,215 L445,182 L472,145 Z"/>
+            <!-- Terre emerse stilizzate (1 solo nodo DOM con curve morbide) -->
+            <path class="map-land" d="M35,45 Q115,35 195,52 Q225,75 210,115 Q202,145 186,162 Q165,192 142,222 Q118,238 98,215 Q75,180 42,135 Q28,90 35,45 Z M426,96 Q442,74 456,88 Q464,108 455,120 Q436,124 426,114 Z M455,195 Q452,216 474,218 Q492,212 502,196 Q522,192 536,184 Q554,195 568,215 Q578,232 590,234 Q598,225 588,205 Q572,182 586,174 Q618,182 652,174 Q678,150 670,102 Q642,62 595,56 Q545,62 515,94 Q492,115 478,136 Q478,162 455,195 Z"/>
             <!-- Cavi sottomarini atlantici di sfondo -->
             <path class="map-cable-hint" d="M185,135 Q325,110 465,135 M180,150 Q325,165 460,185"/>
             <text x="325" y="275" text-anchor="middle" class="map-sublabel">Oceano Atlantico / Océan Atlantique</text>

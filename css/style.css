@@ -562,7 +562,12 @@ td a:hover { text-decoration: underline; }
   font-size: 11px;
   font-weight: 700;
   fill: var(--text);
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
 }
+
 .map-sublabel {
   font-family: var(--font);
   font-size: 9.5px;
