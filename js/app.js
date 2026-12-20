@@ -10,9 +10,12 @@
     flightKgRoundTrip: 340,
     bottleG: 160,
     espressoG: 35,
-    email5MoG: 35,
-    socialPostG: 45,
-    deviceKg: 80
+  };
+
+  const PROFILES = {
+    sobrio:    { total: 65,  hw: 50,  hwPct: 77, use: 15,  usePct: 23, car: 394,  flight: 0.26, bottle: 542 },
+    medio:     { total: 157, hw: 107, hwPct: 68, use: 50,  usePct: 32, car: 952,  flight: 0.63, bottle: 1308 },
+    intensivo: { total: 584, hw: 295, hwPct: 51, use: 289, usePct: 49, car: 3539, flight: 2.34, bottle: 4867 }
   };
 
   let state = {
@@ -23,16 +26,8 @@
     filterCategory: "ALL",
     selectedSiteId: "elysee-fr",
     scaleTraffic: 18500000,
-    meetings: 5,
     participants: 3,
     transport: 30,
-    emails: 10,
-    posts: 3,
-    streamHours: 1.5,
-    streamQuality: 37,
-    streamNetwork: 1,
-    devices: 2,
-    lifespan: 3,
     activeDrawer: null,
     roomCityId: "roma",
     roomCityEdited: false,
@@ -56,15 +51,6 @@
     { id: "berlin", it: "Berlino", fr: "Berlin", x: 575, y: 122, ixp: "DE-CIX Frankfurt", ixpX: 548, ixpY: 138, ixpKm: 420 },
     { id: "london", it: "Londra", fr: "Londres", x: 448, y: 108, ixp: "LINX London", ixpX: 448, ixpY: 108, ixpKm: 20 }
   ];
-
-  const ROOM_FALLBACK_HUB = {
-    ixp: "DE-CIX / Hub UE",
-    x: 530,
-    y: 150,
-    ixpX: 545,
-    ixpY: 142,
-    ixpKm: 320
-  };
 
   const ROOM_PROVIDERS = {
     gmail:     { name: "Gmail (Google)", group: "usa", region: "USA", hub: "Data Center USA (Virginia)", x: 175, y: 145, kmFromEu: 6800, dcFactor: 1.25, overhead: 1.15, closed: false, local: false },
@@ -92,28 +78,21 @@
     if (sec && tpl) sec.appendChild(tpl.content.cloneNode(true));
   }
 
-
   function loadPrefs() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
       if (saved && typeof saved === "object") Object.assign(state, saved);
     } catch (_) { /* ignore */ }
+    if (!PROFILES[state.profile]) state.profile = "medio";
   }
 
   function savePrefs() {
     try {
       const toSave = {
         lang: state.lang,
-        meetings: state.meetings,
         participants: state.participants,
         transport: state.transport,
-        emails: state.emails,
-        posts: state.posts,
-        streamHours: state.streamHours,
-        streamQuality: state.streamQuality,
-        streamNetwork: state.streamNetwork,
-        devices: state.devices,
-        lifespan: state.lifespan
+        profile: state.profile
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
     } catch (_) { /* ignore */ }
@@ -157,6 +136,10 @@
       el.title = label;
       el.setAttribute("aria-label", label);
     });
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+      el.innerHTML = t(el.getAttribute("data-i18n-html"));
+    });
+
     if (state.activeDrawer) openDrawer(state.activeDrawer);
 
     renderTable();
@@ -185,13 +168,13 @@
     if (!tbody) return;
     tbody.innerHTML = state.filtered.map((s) => `
       <tr>
-        <td><a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.name}</a></td>
-        <td>${catLabel(s.category)}</td>
-        <td class="num">${fmtNum(s.page_weight_kb)}</td>
-        <td class="num">${s.requests} / ${s.dom_nodes}</td>
-        <td class="center"><span class="nutri nutri-${s.grade}" data-g="${s.grade}" title="EcoIndex ${s.ecoindex}/100" aria-label="EcoIndex ${s.grade} (${s.ecoindex}/100)"></span></td>
-        <td class="num">${fmtNum(s.gco2e_per_visit, 2)}</td>
-        <td class="num">${fmtCompact(s.annual_visits)}</td>
+        <td data-label="${t("thSite")}"><a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.name}</a></td>
+        <td data-label="${t("thCategory")}">${catLabel(s.category)}</td>
+        <td data-label="${t("thWeight")}" class="num">${fmtNum(s.page_weight_kb)}</td>
+        <td data-label="${t("thTech")}" class="num">${s.requests} / ${s.dom_nodes}</td>
+        <td data-label="${t("thEco")}" class="center"><span class="nutri nutri-${s.grade}" data-g="${s.grade}" title="EcoIndex ${s.ecoindex}/100" aria-label="EcoIndex ${s.grade} (${s.ecoindex}/100)"></span></td>
+        <td data-label="${t("thCo2")}" class="num">${fmtNum(s.gco2e_per_visit, 2)}</td>
+        <td data-label="${t("thTraffic")}" class="num">${fmtCompact(s.annual_visits)}</td>
       </tr>`).join("");
   }
 
@@ -291,33 +274,105 @@
     $("eq-bottle").textContent = fmtNum(totalSavedG / ADEME.bottleG, 0);
   }
 
-  function bindSimulatorEvents(){
+  function bindSimulatorEvents() {
     const simInputs = [
-      ["in-meetings", "meetings"],
       ["in-participants", "participants"],
-      ["in-transport", "transport"],
-      ["in-emails", "emails"],
-      ["in-posts", "posts"],
-      ["in-stream", "streamHours"],
-      ["in-quality", "streamQuality"],
-      ["in-network", "streamNetwork"],
-      ["in-devices", "devices"],
-      ["in-lifespan", "lifespan"]
+      ["in-transport", "transport"]
     ];
     simInputs.forEach(([id, key]) => {
       const el = $(id);
       if (!el) return;
       el.value = state[key];
-      if (el.tagName === "SELECT" && el.selectedIndex === -1) {
-        el.selectedIndex = 0;
-        state[key] = Number(el.value);
-      }
       el.addEventListener("input", (e) => {
         state[key] = Number(e.target.value);
         savePrefs();
         renderSimulator();
       });
     });
+
+    document.querySelectorAll('input[name="usage-profile"]').forEach((radio) => {
+      radio.checked = radio.value === state.profile;
+      radio.addEventListener("change", (e) => {
+        if (!e.target.checked) return;
+        state.profile = e.target.value;
+        savePrefs();
+        renderSimulator();
+      });
+    });
+  }
+
+  function renderSimulator() {
+    if (!$("bars-container")) return;
+    const n = state.participants;
+    const tr = state.transport;
+
+    $("val-participants").textContent = n;
+
+    // 2A: Confronto singola riunione
+    const audioG = 6.7 * n;
+    const videoG = 18.3 * n;
+    const sdG = 19.7 * n;
+    const hdG = 48.3 * n;
+    const barG = (ADEME.espressoG + tr) * n;
+
+    const rows = [
+      { label: t("barAudio"), val: audioG, cls: "bar-audio" },
+      { label: t("barVideo"), val: videoG, cls: "bar-video" },
+      { label: t("barSd"), val: sdG, cls: "bar-sd" },
+      { label: t("barHd"), val: hdG, cls: "bar-hd" },
+      { label: t("barCafe"), val: barG, cls: "bar-bar" }
+    ];
+    const maxVal = Math.max(...rows.map((r) => r.val), 1);
+
+    $("bars-container").innerHTML = rows.map((r) => {
+      const pct = Math.max(3, Math.round((r.val / maxVal) * 100));
+      return `
+        <div class="bar-row">
+          <span>${r.label}</span>
+          <div class="bar-track"><div class="bar-fill ${r.cls}" style="width:${pct}%"></div></div>
+          <strong class="num">${fmtNum(r.val, 0)} gCO₂e</strong>
+        </div>`;
+    }).join("");
+
+    const pedKey = tr <= 30 ? "pedagogyLow" : "pedagogyCar";
+    $("bar-pedagogy").textContent = t(pedKey, {
+      n,
+      bar: fmtNum(barG, 0),
+      hd: fmtNum(hdG, 0),
+      audio: fmtNum(audioG, 0),
+      ratio: Math.round(barG / Math.max(audioG, 1))
+    });
+
+    // 2B: Profilo tipo selezionato
+    const p = PROFILES[state.profile] || PROFILES.medio;
+    document.querySelectorAll(".profile-card").forEach((card) => {
+      const isAct = card.dataset.profile === state.profile;
+      card.classList.toggle("active", isAct);
+      const radio = card.querySelector('input[type="radio"]');
+      if (radio) radio.checked = isAct;
+    });
+
+    $("prof-hw-pct").textContent = `${p.hwPct}%`;
+    $("prof-use-pct").textContent = `${p.usePct}%`;
+
+    $("daily-stacked").innerHTML = `
+      <div class="stacked-seg bar-hd" style="width:${p.hwPct}%"></div>
+      <div class="stacked-seg bar-video" style="width:${p.usePct}%"></div>`;
+
+    $("daily-breakdown").innerHTML = [
+      { label: `${t("brkDevices")} (${p.hwPct}%)`, val: p.hw, pct: p.hwPct, cls: "bar-hd" },
+      { label: `${t("brkDailyUses")} (${p.usePct}%)`, val: p.use, pct: p.usePct, cls: "bar-video" }
+    ].map((r) => `
+      <div class="bar-row">
+        <span>${r.label}</span>
+        <div class="bar-track"><div class="bar-fill ${r.cls}" style="width:${r.pct}%"></div></div>
+        <strong class="num">${fmtNum(r.val, 0)} kg</strong>
+      </div>`).join("");
+
+    $("tot-kg").textContent = fmtNum(p.total, 0);
+    $("tot-car").textContent = fmtNum(p.car, 0);
+    $("tot-flight").textContent = fmtNum(p.flight, 2);
+    $("tot-bottle").textContent = fmtNum(p.bottle, 0);
   }
 
   function bindRoomEvents(){
@@ -372,89 +427,6 @@
         renderRoom(true);
       });
     });
-  }
-
-  function renderSimulator() {
-    const n = state.participants;
-    const m = state.meetings;
-    const tr = state.transport;
-
-    $("val-meetings").textContent = m;
-    $("val-participants").textContent = n;
-    $("val-emails").textContent = state.emails;
-    $("val-posts").textContent = state.posts;
-    $("val-stream").textContent = state.streamHours;
-    $("val-devices").textContent = state.devices;
-
-    const audioG = 6.7 * n;
-    const videoG = 18.3 * n;
-    const sdG = 19.7 * n;
-    const hdG = 48.3 * n;
-    const barG = (ADEME.espressoG + tr) * n;
-
-    const rows = [
-      { label: t("barAudio"), val: audioG, cls: "bar-audio" },
-      { label: t("barVideo"), val: videoG, cls: "bar-video" },
-      { label: t("barSd"), val: sdG, cls: "bar-sd" },
-      { label: t("barHd"), val: hdG, cls: "bar-hd" },
-      { label: t("barCafe"), val: barG, cls: "bar-bar" }
-    ];
-    const maxVal = Math.max(...rows.map((r) => r.val), 1);
-
-    $("bars-container").innerHTML = rows.map((r) => {
-      const pct = Math.max(3, Math.round((r.val / maxVal) * 100));
-      return `
-        <div class="bar-row">
-          <span>${r.label}</span>
-          <div class="bar-track"><div class="bar-fill ${r.cls}" style="width:${pct}%"></div></div>
-          <strong class="num">${fmtNum(r.val, 0)} gCO₂e</strong>
-        </div>`;
-    }).join("");
-
-    const pedKey = tr <= 30 ? "pedagogyLow" : "pedagogyCar";
-    $("bar-pedagogy").textContent = t(pedKey, {
-      n, m,
-      bar: fmtNum(barG, 0),
-      hd: fmtNum(hdG, 0),
-      audio: fmtNum(audioG, 0),
-      ratio: Math.round(barG / Math.max(audioG, 1))
-    });
-
-    const annualMeetingsKg = (m * 52 * audioG) / 1000;
-    const annualMailSocialKg = (52 * (state.emails * ADEME.email5MoG + state.posts * ADEME.socialPostG)) / 1000;
-    const annualStreamKg = (state.streamHours * 365 * state.streamQuality * state.streamNetwork) / 1000;
-    const annualDevicesKg = (state.devices * ADEME.deviceKg) / state.lifespan;
-
-    const totalKg = annualMeetingsKg + annualMailSocialKg + annualStreamKg + annualDevicesKg;
-    const totalG = totalKg * 1000;
-
-    const brkRows = [
-      { label: t("brkMeetings"), val: annualMeetingsKg, cls: "bar-audio" },
-      { label: t("brkMailSocial"), val: annualMailSocialKg, cls: "bar-video" },
-      { label: t("brkStream"), val: annualStreamKg, cls: "bar-sd" },
-      { label: t("brkDevices"), val: annualDevicesKg, cls: "bar-hd" }
-    ];
-    const maxBrk = Math.max(...brkRows.map((r) => r.val), 1);
-
-    $("daily-stacked").innerHTML = brkRows.map((r) => {
-      const w = totalKg > 0 ? (r.val / totalKg) * 100 : 25;
-      return `<div class="stacked-seg ${r.cls}" style="width:${w.toFixed(1)}%"></div>`;
-    }).join("");
-
-    $("daily-breakdown").innerHTML = brkRows.map((r) => {
-      const pct = Math.max(2, Math.round((r.val / maxBrk) * 100));
-      return `
-        <div class="bar-row">
-          <span>${r.label}</span>
-          <div class="bar-track"><div class="bar-fill ${r.cls}" style="width:${pct}%"></div></div>
-          <strong class="num">${fmtNum(r.val, 1)} kg</strong>
-        </div>`;
-    }).join("");
-
-    $("tot-kg").textContent = fmtNum(totalKg, 0);
-    $("tot-car").textContent = fmtNum(totalG / ADEME.carGPerKm, 0);
-    $("tot-flight").textContent = fmtNum(totalKg / ADEME.flightKgRoundTrip, 2);
-    $("tot-bottle").textContent = fmtNum(totalG / ADEME.bottleG, 0);
   }
 
   function populateRoomSelects() {
@@ -679,28 +651,11 @@
     });
   }
 
-  function switchTab(tabId) {  
+  function switchTab(tabId) {
     const valid = ["observatory", "simulator", "room"].includes(tabId) ? tabId : "observatory";
     $("observatory").hidden = valid !== "observatory";
     $("simulator").hidden = valid !== "simulator";
     if ($("room")) $("room").hidden = valid !== "room";
-
-    if (valid === "simulator" && !simInitialized) {
-      simInitialized = true;
-      mountTemplate("simulator", "tpl-simulator");
-      bindSimulatorEvents();
-      renderSimulator();
-      applyI18n();
-    }
-
-    if (valid === "room" && !roomInitialized) {
-      roomInitialized = true;
-      mountTemplate("room", "tpl-room");
-      bindRoomEvents();
-      populateRoomSelects();
-      renderRoom();
-      applyI18n();
-    }
 
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       const isAct = btn.dataset.tab === valid;
@@ -720,6 +675,20 @@
     a.download = filename;
     a.click();
     URL.revokeObjectURL(url);
+  }
+
+  function mountAllSections() {
+    if (!simInitialized) {
+      simInitialized = true;
+      mountTemplate("simulator", "tpl-simulator");
+      bindSimulatorEvents();
+    }
+    if (!roomInitialized) {
+      roomInitialized = true;
+      mountTemplate("room", "tpl-room");
+      bindRoomEvents();
+      populateRoomSelects();
+    }
   }
 
   function openDrawer(type) {
@@ -806,18 +775,22 @@
 
   async function init() {
     loadPrefs();
+    mountAllSections();
     bindEvents();
+    applyI18n(); // Renderizza subito 2A, 2B e 3 senza trattini "—"
+    switchTab(window.location.hash.replace("#", ""));
+
     try {
       const res = await fetch("data/institutions.json");
       const data = await res.json();
       state.sites = data.sites || [];
       state.filtered = [...state.sites];
       populateScaleSelect();
+      renderTable();
+      renderScale();
     } catch (err) {
       console.error("Dataset load error:", err);
     }
-    applyI18n();
-    switchTab(window.location.hash.replace("#", ""));
   }
 
   document.addEventListener("DOMContentLoaded", init);
