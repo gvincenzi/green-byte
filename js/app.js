@@ -35,6 +35,7 @@
     roomReceiver: "gmail",
     roomContent: "photo",
     roomNetwork: 1,
+    activeTab: "observatory"
   };
 
     const ROOM_CITIES = [
@@ -153,6 +154,8 @@
       populateRoomSelects();
       renderRoom();
     }
+
+    updateShareBar();
   }
 
   function applyFilters() {
@@ -272,6 +275,8 @@
     $("eq-car").textContent = fmtNum(totalSavedG / ADEME.carGPerKm, 0);
     $("eq-flight").textContent = fmtNum((totalSavedG / 1000) / ADEME.flightKgRoundTrip, 0);
     $("eq-bottle").textContent = fmtNum(totalSavedG / ADEME.bottleG, 0);
+
+    updateShareBar();
   }
 
   function bindSimulatorEvents() {
@@ -373,6 +378,8 @@
     $("tot-car").textContent = fmtNum(p.car, 0);
     $("tot-flight").textContent = fmtNum(p.flight, 2);
     $("tot-bottle").textContent = fmtNum(p.bottle, 0);
+
+    updateShareBar();
   }
 
   function bindRoomEvents(){
@@ -669,6 +676,8 @@
       ixp: city.ixp,
       km: fmtNum(totalKm)
     });
+
+    updateShareBar();
   }
 
   function switchTab(tabId) {
@@ -685,6 +694,78 @@
     });
 
     if (window.location.hash !== `#${valid}`) history.replaceState(null, "", `#${valid}`);
+
+    state.activeTab = valid;
+    updateShareBar();
+  }
+
+  function getSharePayload() {
+    const baseUrl = `${window.location.origin}${window.location.pathname}`;
+    const tab = state.activeTab || "observatory";
+    const url = `${baseUrl}#${tab}`;
+    let text = "";
+
+    if (tab === "observatory") {
+      const site = state.sites.find((s) => s.id === state.selectedSiteId);
+      if (site) {
+        const targetCo2 = Math.min(site.gco2e_per_visit, BASELINE.co2PerVisit);
+        const savedTon = (Math.max(0, site.gco2e_per_visit - targetCo2) * state.scaleTraffic) / 1e6;
+        text = t("shareMsgObs", {
+          site: site.name,
+          grade: site.grade,
+          co2: fmtNum(site.gco2e_per_visit, 2),
+          saved: fmtNum(savedTon, 1)
+        });
+      } else {
+        text = t("shareMsgObsGeneric");
+      }
+    } else if (tab === "simulator") {
+      const n = state.participants;
+      const audioG = 6.7 * n;
+      const barG = (ADEME.espressoG + state.transport) * n;
+      const p = PROFILES[state.profile] || PROFILES.medio;
+      const profLabels = state.lang === "fr"
+        ? { sobrio: "Sobre", medio: "Moyen", intensivo: "Intensif" }
+        : { sobrio: "Sobrio", medio: "Medio", intensivo: "Intensivo" };
+      text = t("shareMsgSim", {
+        audio: fmtNum(audioG, 0),
+        n,
+        bar: fmtNum(barG, 0),
+        profile: profLabels[state.profile] || state.profile,
+        tot: fmtNum(p.total, 0)
+      });
+    } else {
+      const city = resolveRoomCity(state.roomCityId);
+      const snd = ROOM_PROVIDERS[state.roomSender] || ROOM_PROVIDERS.libero;
+      const rcv = ROOM_PROVIDERS[state.roomReceiver] || ROOM_PROVIDERS.gmail;
+      const sndLabel = snd.local ? t("roomOptLocal") : snd.name;
+      const rcvLabel = rcv.local ? t("roomOptLocal") : rcv.name;
+      const km = ($("room-digital-val")?.textContent || "0 km").replace(" km", "");
+      const co2 = ($("room-co2-val")?.textContent || "0 gCO₂e").replace(" gCO₂e", "");
+      text = t("shareMsgRoom", {
+        city: city.name,
+        sender: sndLabel,
+        receiver: rcvLabel,
+        km,
+        co2
+      });
+    }
+
+    return { url, text };
+  }
+
+  function updateShareBar() {
+    if (!$("share-menu")) return;
+    const { url, text } = getSharePayload();
+    const encUrl = encodeURIComponent(url);
+    const encText = encodeURIComponent(text);
+    const encFull = encodeURIComponent(`${text} ${url}`);
+
+    $("share-mail").href = `mailto:?subject=${encodeURIComponent(t("shareMailSubject"))}&body=${encodeURIComponent(`${text}\n${url}`)}`;
+    $("share-linkedin").href = `https://www.linkedin.com/feed/?shareActive=true&text=${encFull}`;
+    $("share-x").href = `https://twitter.com/intent/tweet?text=${encText}&url=${encUrl}`;
+    $("share-whatsapp").href = `https://wa.me/?text=${encFull}`;
+    $("share-telegram").href = `https://t.me/share/url?url=${encUrl}&text=${encText}`;
   }
 
   function downloadFile(content, filename, mime) {
@@ -789,6 +870,47 @@
     $("drawer-backdrop").addEventListener("click", closeDrawer);
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && state.activeDrawer) closeDrawer();
+    });
+
+    const shareBtn = $("btn-share-toggle");
+    const shareMenu = $("share-menu");
+
+    const closeShareMenu = () => {
+      shareMenu.hidden = true;
+      shareBtn.setAttribute("aria-expanded", "false");
+    };
+
+    shareBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = shareMenu.hidden;
+      shareMenu.hidden = !willOpen;
+      shareBtn.setAttribute("aria-expanded", String(willOpen));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!shareMenu.hidden && !e.target.closest(".share-wrap")) {
+        closeShareMenu();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !shareMenu.hidden) closeShareMenu();
+    });
+
+    $("btn-share-copy").addEventListener("click", async () => {
+      const { url, text } = getSharePayload();
+      const btn = $("btn-share-copy");
+      const label = btn.querySelector("span");
+      try {
+        await navigator.clipboard.writeText(`${text}\n${url}`);
+        btn.classList.add("copied");
+        label.textContent = t("shareCopied");
+        setTimeout(() => {
+          btn.classList.remove("copied");
+          label.textContent = t("shareCopy");
+          closeShareMenu();
+        }, 1200);
+      } catch (_) { /* ignore */ }
     });
 
   }

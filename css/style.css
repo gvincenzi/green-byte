@@ -808,3 +808,81 @@ td a:hover { text-decoration: underline; }
     text-align: right;
   }
 }
+
+/* Menu Condivisione Footer (stile Élysée 2027) */
+.share-wrap {
+  position: relative;
+  display: inline-block;
+}
+.share-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border: 1px solid var(--primary);
+  border-radius: 20px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+.share-trigger:hover {
+  transform: translateY(-1px);
+}
+.share-trigger .ic {
+  width: 15px;
+  height: 15px;
+}
+.share-menu {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  right: 0;
+  min-width: 225px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 60;
+}
+.share-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+}
+.share-menu-item:hover {
+  background: var(--surface-alt);
+  color: var(--primary);
+}
+.share-menu-item .ic {
+  width: 16px;
+  height: 16px;
+}
+.share-menu-item.copied {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+@media (max-width: 640px) {
+  .share-menu {
+    left: 0;
+    right: auto;
+  }
+}
