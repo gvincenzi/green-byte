@@ -35,7 +35,7 @@
     roomReceiver: "gmail",
     roomContent: "photo",
     roomNetwork: 1,
-    activeTab: "observatory",
+    activeTab: "home",
     heatZone: "0"
 
   };
@@ -739,7 +739,8 @@
   }
 
   function switchTab(tabId, updateHash = true) {
-    const valid = ["observatory", "simulator", "room", "heat"].includes(tabId) ? tabId : "observatory";
+    const valid = ["home", "observatory", "simulator", "room", "heat"].includes(tabId) ? tabId : "home";
+    if ($("home")) $("home").hidden = valid !== "home";
     $("observatory").hidden = valid !== "observatory";
     $("simulator").hidden = valid !== "simulator";
     if ($("room")) $("room").hidden = valid !== "room";
@@ -757,6 +758,7 @@
     }
 
     state.activeTab = valid;
+    if (valid !== "home") window.scrollTo(0, 0);
     updateShareBar();
   }
 
@@ -766,7 +768,9 @@
     const url = `${baseUrl}#${tab}`;
     let text = "";
 
-    if (tab === "observatory") {
+    if (tab === "home") {
+      text = t("shareMsgHome");
+    } else if (tab === "observatory") {
       const site = state.sites.find((s) => s.id === state.selectedSiteId);
       if (site) {
         const targetCo2 = Math.min(site.gco2e_per_visit, BASELINE.co2PerVisit);
@@ -963,6 +967,10 @@
       if (e.key === "Escape" && !shareMenu.hidden) closeShareMenu();
     });
 
+    document.querySelectorAll("[data-go]").forEach((el) => {
+      el.addEventListener("click", () => switchTab(el.dataset.go));
+    });
+
     $("btn-share-copy").addEventListener("click", async () => {
       const { url, text } = getSharePayload();
       const btn = $("btn-share-copy");
@@ -985,11 +993,11 @@
     loadPrefs();
     mountAllSections();
     bindEvents();
-    applyI18n(); // Renderizza subito 2A, 2B e 3 senza trattini "—"
+    applyI18n();
 
     const initialHash = window.location.hash.replace("#", "");
     switchTab(initialHash, Boolean(initialHash));
-    if (["observatory", "simulator", "room", "heat"].includes(initialHash)) {
+    if (["home", "observatory", "simulator", "room", "heat"].includes(initialHash)) {
       window.scrollTo(0, 0);
       requestAnimationFrame(() => window.scrollTo(0, 0));
     }

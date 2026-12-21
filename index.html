@@ -34,6 +34,10 @@
     <symbol id="ic-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
     <symbol id="ic-telegram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
     <symbol id="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="ic-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="ic-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
+    <symbol id="ic-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="ic-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.5 4.5-4 6.5-4 11a4 4 0 0 0 8 0c0-2.5-1.5-4-1.5-4s3 1.5 3 5.5A5.5 5.5 0 0 1 12 22a5.5 5.5 0 0 1-5.5-5.5C6.5 10.5 12 7 12 2z"/></symbol>  
   </svg>
 
   <header class="site-header">
@@ -60,16 +64,98 @@
     </div>
 
     <nav class="container main-nav" aria-label="Navigazione principale">
-      <button type="button" class="nav-btn active" data-tab="observatory" data-i18n="navObs" aria-current="page">Osservatorio Istituzionale</button>
-      <button type="button" class="nav-btn" data-tab="simulator" data-i18n="navSim">Simulatore Cittadino</button>
-      <button type="button" class="nav-btn" data-tab="room" data-i18n="navRoom">Il Paradosso della Stanza</button>
-      <button type="button" class="nav-btn" data-tab="heat" data-i18n="navHeat">Data Heat Islands</button>
+      <button type="button" class="nav-btn active" data-tab="home" aria-current="page">
+        <svg class="nav-ic" aria-hidden="true"><use href="#ic-home"/></svg>
+        <span class="nav-full" data-i18n="navHome">Home</span>
+        <span class="nav-short" data-i18n="navHome">Home</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="observatory">
+        <svg class="nav-ic" aria-hidden="true"><use href="#ic-globe"/></svg>
+        <span class="nav-full" data-i18n="navObs">Osservatorio Istituzionale</span>
+        <span class="nav-short" data-i18n="navObsShort">Siti</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="simulator">
+        <svg class="nav-ic" aria-hidden="true"><use href="#ic-video"/></svg>
+        <span class="nav-full" data-i18n="navSim">Simulatore Cittadino</span>
+        <span class="nav-short" data-i18n="navSimShort">Call</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="room">
+        <svg class="nav-ic" aria-hidden="true"><use href="#ic-map"/></svg>
+        <span class="nav-full" data-i18n="navRoom">Il Paradosso della Stanza</span>
+        <span class="nav-short" data-i18n="navRoomShort">Stanza</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="heat">
+        <svg class="nav-ic" aria-hidden="true"><use href="#ic-flame"/></svg>
+        <span class="nav-full" data-i18n="navHeat">Data Heat Islands</span>
+        <span class="nav-short" data-i18n="navHeatShort">Calore</span>
+      </button>
     </nav>
   </header>
 
   <main class="container">
+    <!-- SEZIONE 0: HOME STORYTELLING (BENTO GRID) -->
+    <section id="home" aria-labelledby="home-title">
+      <div class="home-hero">
+        <div class="home-hero-copy">
+          <span class="hero-kicker" data-i18n="homeKicker">OSSERVATORIO CIVICO • ECOINDEX CLASSE A</span>
+          <h2 id="home-title" data-i18n="homeTitle">Il digitale sembra invisibile. Il suo impatto no.</h2>
+          <p class="muted" data-i18n="homeDesc">Ogni clic, videochiamata o messaggio sposta elettricità lungo cavi sottomarini e riscalda il suolo attorno ai data center. Esplora 4 strumenti interattivi basati su Open Data ufficiali.</p>
+          <div class="home-cta-row">
+            <button type="button" class="btn-primary" data-go="observatory" data-i18n="homeCta">Esplora i dati →</button>
+            <span class="kpi-pill" data-i18n="homeBadge">Zero cookie • &lt; 180 Ko</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-grid">
+        <button type="button" class="bento-card bento-wide bento-green" data-go="observatory">
+          <span class="bento-kicker" data-i18n="bento1Tag">1. OSSERVATORIO SITI PUBBLICI</span>
+          <strong class="bento-num" data-i18n="bento1Num">-93% risparmio possibile</strong>
+          <h3 data-i18n="bento1Title">Quanto pesa un clic sui portali istituzionali?</h3>
+          <p class="muted small" data-i18n="bento1Desc">Confronta i siti pubblici IT, FR ed UE e simula il risparmio di CO₂e passando alla Classe A.</p>
+          <span class="bento-link" data-i18n="bentoOpen">Apri strumento →</span>
+        </button>
+
+        <button type="button" class="bento-card bento-teal" data-go="room">
+          <span class="bento-kicker" data-i18n="bento2Tag">3. IL PARADOSSO DELLA STANZA</span>
+          <strong class="bento-num" data-i18n="bento2Num">2 metri vs 14.000 km</strong>
+          <h3 data-i18n="bento2Title">Dove viaggia un messaggio inviato al tuo vicino?</h3>
+          <p class="muted small" data-i18n="bento2Desc">Mappa in tempo reale il percorso fisico tra hub IXP, cavi atlantici e data center.</p>
+          <span class="bento-link" data-i18n="bentoOpen">Apri strumento →</span>
+        </button>
+
+        <button type="button" class="bento-card bento-orange" data-go="heat">
+          <span class="bento-kicker" data-i18n="bento3Tag">4. DATA HEAT ISLANDS</span>
+          <strong class="bento-num">+2,07 °C</strong>
+          <h3 data-i18n="bento3Title">L'impronta termica dei data center sul suolo</h3>
+          <p class="muted small" data-i18n="bento3Desc">Studio NASA/Cambridge su >6.000 impianti: effetto isola di calore fino a 10 km di raggio.</p>
+          <span class="bento-link" data-i18n="bentoOpen">Apri strumento →</span>
+        </button>
+
+        <button type="button" class="bento-card bento-wide bento-blue" data-go="simulator">
+          <span class="bento-kicker" data-i18n="bento4Tag">2. SIMULATORE CITTADINO</span>
+          <strong class="bento-num">6,7 g vs 400 g</strong>
+          <h3 data-i18n="bento4Title">Meglio una call sobria o un caffè al bar?</h3>
+          <p class="muted small" data-i18n="bento4Desc">Confronta riunioni WebRTC, video HD, incontri dal vivo e il bilancio annuale dei 3 profili tipo.</p>
+          <span class="bento-link" data-i18n="bentoOpen">Apri strumento →</span>
+        </button>
+      </div>
+
+      <aside class="eco-receipt" aria-label="Eco-design">
+        <div>
+          <strong data-i18n="receiptTitle">La prova vivente: questa pagina</strong>
+          <p class="muted small" data-i18n="receiptDesc">Green Byte applica le stesse regole che misura: zero framework, zero font esterni, zero tracciamento.</p>
+        </div>
+        <div class="receipt-stats">
+          <span><strong>&lt; 180 Ko</strong> <small data-i18n="receiptWeight">peso Classe A</small></span>
+          <span><strong>0</strong> <small data-i18n="receiptCookies">cookie / tracker</small></span>
+          <span><strong>100%</strong> <small>Open Data</small></span>
+        </div>
+      </aside>
+    </section>
+
     <!-- SEZIONE 1: OSSERVATORIO ISTITUZIONALE & EFFETTO SCALA -->
-    <section id="observatory" aria-labelledby="obs-title">
+    <section id="observatory" aria-labelledby="obs-title" hidden>
       <!-- Hero Marketing Compatto -->
       <div class="hero-card">
         <div class="hero-copy">
