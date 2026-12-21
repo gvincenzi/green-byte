@@ -242,6 +242,7 @@ window.GB_I18N = {
     receiptWeight: "peso Classe A",
     receiptCookies: "cookie / tracker",
     shareMsgHome: "Il digitale sembra invisibile, ma consuma energia e scalda il suolo. Scopri l'Osservatorio Green Byte (100% Open Data, EcoIndex Classe A):",
+    visitSite: "Apri il sito {name} in una nuova scheda",
 
   },
   fr: {
@@ -486,6 +487,7 @@ window.GB_I18N = {
     receiptWeight: "poids Classe A",
     receiptCookies: "cookie / traceur",
     shareMsgHome: "Le numérique semble invisible, mais il consomme de l'énergie et réchauffe les sols. Découvrez Green Byte (100 % Open Data, EcoIndex Classe A) :",
+    visitSite: "Ouvrir le site {name} dans un nouvel onglet",
 
   },
   en: {
@@ -727,7 +729,9 @@ window.GB_I18N = {
     receiptDesc: "Green Byte follows the exact rules it measures: zero frameworks, zero external fonts, zero tracking.",
     receiptWeight: "Class A weight",
     receiptCookies: "cookies / trackers",
-    shareMsgHome: "Digital feels invisible, yet it consumes energy and heats the ground. Discover the Green Byte Observatory (100% Open Data, EcoIndex Class A):"
+    shareMsgHome: "Digital feels invisible, yet it consumes energy and heats the ground. Discover the Green Byte Observatory (100% Open Data, EcoIndex Class A):",
+    visitSite: "Open {name} in a new tab",
+
   }
 
 };

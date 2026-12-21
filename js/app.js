@@ -184,7 +184,14 @@
     if (!tbody) return;
     tbody.innerHTML = state.filtered.map((s) => `
       <tr>
-        <td data-label="${t("thSite")}"><a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.name}</a></td>
+        <td data-label="${t("thSite")}">
+          <div class="site-cell">
+            <button type="button" class="site-select-btn" data-id="${s.id}">${s.name}</button>
+            <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="site-ext-link" title="${t("visitSite", { name: s.name })}" aria-label="${t("visitSite", { name: s.name })}">
+              <svg class="ic" aria-hidden="true"><use href="#ic-ext"/></svg>
+            </a>
+          </div>
+        </td>
         <td data-label="${t("thCategory")}">${catLabel(s.category)}</td>
         <td data-label="${t("thWeight")}" class="num">${fmtNum(s.page_weight_kb)}</td>
         <td data-label="${t("thTech")}" class="num">${s.requests} / ${s.dom_nodes}</td>
@@ -929,7 +936,21 @@
       renderScale();
     });
 
-    
+    $("sites-tbody").addEventListener("click", (e) => {
+      const btn = e.target.closest(".site-select-btn");
+      if (!btn) return;
+      const site = state.sites.find((s) => s.id === btn.dataset.id);
+      if (!site) return;
+
+      state.selectedSiteId = site.id;
+      $("scale-site").value = site.id;
+      state.scaleTraffic = site.annual_visits;
+      $("scale-traffic").value = Math.min(500000000, Math.max(100000, site.annual_visits));
+      renderScale();
+
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      $("scale-card")?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" });
+    });
 
     $("btn-export-json").addEventListener("click", () => {
       downloadFile(JSON.stringify(state.filtered, null, 2), "green-byte-export.json", "application/json");
