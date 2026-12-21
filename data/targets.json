@@ -120,6 +120,206 @@
     "traffic_source_it": "Stima Europa Analytics / DG COMM"
   },
   {
+    "id": "info-gouv-fr",
+    "name": "Gouvernement français (info.gouv.fr)",
+    "url": "https://www.info.gouv.fr/",
+    "country": "FR",
+    "category": "parliaments",
+    "annual_visits": 35000000,
+    "traffic_source_fr": "Estimation trafic institutionnel / SIG (SimilarWeb)",
+    "traffic_source_it": "Stima traffico istituzionale / SIG (SimilarWeb)"
+  },
+  {
+    "id": "assemblee-nationale-fr",
+    "name": "Assemblée nationale (France)",
+    "url": "https://www.assemblee-nationale.fr/",
+    "country": "FR",
+    "category": "parliaments",
+    "annual_visits": 28000000,
+    "traffic_source_fr": "Estimation trafic institutionnel / SimilarWeb",
+    "traffic_source_it": "Stima traffico istituzionale / SimilarWeb"
+  },
+  {
+    "id": "senat-fr",
+    "name": "Sénat (France)",
+    "url": "https://www.senat.fr/",
+    "country": "FR",
+    "category": "parliaments",
+    "annual_visits": 22000000,
+    "traffic_source_fr": "Estimation trafic institutionnel / SimilarWeb",
+    "traffic_source_it": "Stima traffico istituzionale / SimilarWeb"
+  },
+  {
+    "id": "conseil-constitutionnel-fr",
+    "name": "Conseil constitutionnel",
+    "url": "https://www.conseil-constitutionnel.fr/",
+    "country": "FR",
+    "category": "parliaments",
+    "annual_visits": 8500000,
+    "traffic_source_fr": "Estimation trafic institutionnel / SimilarWeb",
+    "traffic_source_it": "Stima traffico istituzionale / SimilarWeb"
+  },
+  {
+    "id": "legifrance-gouv-fr",
+    "name": "Légifrance (Service public du droit)",
+    "url": "https://www.legifrance.gouv.fr/",
+    "country": "FR",
+    "category": "public_services",
+    "annual_visits": 180000000,
+    "traffic_source_fr": "Estimation DINUM / SimilarWeb (portail juridique public)",
+    "traffic_source_it": "Stima DINUM / SimilarWeb (portale giuridico pubblico)"
+  },
+  {
+    "id": "quirinale-it",
+    "name": "Presidenza della Repubblica (Quirinale)",
+    "url": "https://www.quirinale.it/",
+    "country": "IT",
+    "category": "parliaments",
+    "annual_visits": 12000000,
+    "traffic_source_fr": "Estimation trafic institutionnel / SimilarWeb",
+    "traffic_source_it": "Stima traffico istituzionale / SimilarWeb"
+  },
+  {
+    "id": "parlamento-it",
+    "name": "Parlamento Italiano",
+    "url": "https://www.parlamento.it/",
+    "country": "IT",
+    "category": "parliaments",
+    "annual_visits": 3500000,
+    "traffic_source_fr": "Estimation trafic institutionnel / SimilarWeb",
+    "traffic_source_it": "Stima traffico istituzionale / SimilarWeb"
+  },
+  {
+    "id": "camera-it",
+    "name": "Camera dei Deputati",
+    "url": "https://www.camera.it/",
+    "country": "IT",
+    "category": "parliaments",
+    "annual_visits": 16000000,
+    "traffic_source_fr": "Estimation trafic institutionnel / SimilarWeb",
+    "traffic_source_it": "Stima traffico istituzionale / SimilarWeb"
+  },
+  {
+    "id": "senato-it",
+    "name": "Senato della Repubblica",
+    "url": "https://www.senato.it/",
+    "country": "IT",
+    "category": "parliaments",
+    "annual_visits": 15000000,
+    "traffic_source_fr": "Estimation trafic institutionnel / SimilarWeb",
+    "traffic_source_it": "Stima traffico istituzionale / SimilarWeb"
+  },
+  {
+    "id": "cortecostituzionale-it",
+    "name": "Corte Costituzionale",
+    "url": "https://www.cortecostituzionale.it/",
+    "country": "IT",
+    "category": "parliaments",
+    "annual_visits": 4500000,
+    "traffic_source_fr": "Estimation trafic institutionnel / SimilarWeb",
+    "traffic_source_it": "Stima traffico istituzionale / SimilarWeb"
+  },
+  {
+    "id": "normattiva-it",
+    "name": "Normattiva (Portale della legge vigente)",
+    "url": "https://www.normattiva.it/",
+    "country": "IT",
+    "category": "public_services",
+    "annual_visits": 65000000,
+    "traffic_source_fr": "Estimation trafic juridique public / SimilarWeb",
+    "traffic_source_it": "Stima traffico portale giuridico pubblico / SimilarWeb"
+  },
+  {
+    "id": "gazzettaufficiale-it",
+    "name": "Gazzetta Ufficiale della Repubblica Italiana",
+    "url": "https://www.gazzettaufficiale.it/",
+    "country": "IT",
+    "category": "public_services",
+    "annual_visits": 55000000,
+    "traffic_source_fr": "Estimation trafic institutionnel / SimilarWeb",
+    "traffic_source_it": "Stima traffico istituzionale / SimilarWeb"
+  },
+  {
+    "id": "greenpeace-fr",
+    "name": "Greenpeace France",
+    "url": "https://www.greenpeace.fr/",
+    "country": "FR",
+    "category": "social",
+    "annual_visits": 5500000,
+    "traffic_source_fr": "Estimation trafic associatif / SimilarWeb",
+    "traffic_source_it": "Stima traffico associativo / SimilarWeb"
+  },
+  {
+    "id": "greenpeace-it",
+    "name": "Greenpeace Italia",
+    "url": "https://www.greenpeace.org/italy/",
+    "country": "IT",
+    "category": "social",
+    "annual_visits": 3200000,
+    "traffic_source_fr": "Estimation trafic associatif / SimilarWeb",
+    "traffic_source_it": "Stima traffico associativo / SimilarWeb"
+  },
+  {
+    "id": "asvis-it",
+    "name": "ASviS (Alleanza Italiana per lo Sviluppo Sostenibile)",
+    "url": "https://asvis.it/",
+    "country": "IT",
+    "category": "social",
+    "annual_visits": 2400000,
+    "traffic_source_fr": "Estimation trafic associatif / SimilarWeb",
+    "traffic_source_it": "Stima traffico associativo / SimilarWeb"
+  },
+  {
+    "id": "legambiente-it",
+    "name": "Legambiente",
+    "url": "https://www.legambiente.it/",
+    "country": "IT",
+    "category": "social",
+    "annual_visits": 3800000,
+    "traffic_source_fr": "Estimation trafic associatif / SimilarWeb",
+    "traffic_source_it": "Stima traffico associativo / SimilarWeb"
+  },
+  {
+    "id": "wwf-it",
+    "name": "WWF Italia",
+    "url": "https://www.wwf.it/",
+    "country": "IT",
+    "category": "social",
+    "annual_visits": 4200000,
+    "traffic_source_fr": "Estimation trafic associatif / SimilarWeb",
+    "traffic_source_it": "Stima traffico associativo / SimilarWeb"
+  },
+  {
+    "id": "wwf-fr",
+    "name": "WWF France",
+    "url": "https://www.wwf.fr/",
+    "country": "FR",
+    "category": "social",
+    "annual_visits": 4800000,
+    "traffic_source_fr": "Estimation trafic associatif / SimilarWeb",
+    "traffic_source_it": "Stima traffico associativo / SimilarWeb"
+  },
+  {
+    "id": "ecoindex-fr",
+    "name": "EcoIndex.fr (Collectif GreenIT)",
+    "url": "https://www.ecoindex.fr/",
+    "country": "FR",
+    "category": "civic_tech",
+    "annual_visits": 1800000,
+    "traffic_source_fr": "Estimation référence écoconception / SimilarWeb",
+    "traffic_source_it": "Stima riferimento ecodesign / SimilarWeb"
+  },
+  {
+    "id": "dialog-beta-gouv-fr",
+    "name": "DiaLog (beta.gouv.fr / Transition Écologique)",
+    "url": "https://dialog.beta.gouv.fr/",
+    "country": "FR",
+    "category": "civic_tech",
+    "annual_visits": 250000,
+    "traffic_source_fr": "Estimation service public numérique (beta.gouv.fr)",
+    "traffic_source_it": "Stima servizio pubblico digitale (beta.gouv.fr)"
+  },
+  {
     "id": "lowtech-mag",
     "name": "Low-tech Magazine (Solar)",
     "url": "https://solar.lowtechmagazine.com",
