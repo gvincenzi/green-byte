@@ -40,22 +40,22 @@
 
   };
 
-    const ROOM_CITIES = [
-    { id: "roma", it: "Roma", fr: "Rome", x: 572, y: 205, ixp: "MIX Milano", ixpX: 552, ixpY: 175, ixpKm: 480 },
-    { id: "milano", it: "Milano", fr: "Milan", x: 552, y: 175, ixp: "MIX Milano", ixpX: 552, ixpY: 175, ixpKm: 25 },
-    { id: "torino", it: "Torino", fr: "Turin", x: 536, y: 178, ixp: "MIX Milano", ixpX: 552, ixpY: 175, ixpKm: 140 },
-    { id: "napoli", it: "Napoli", fr: "Naples", x: 584, y: 218, ixp: "MIX Milano", ixpX: 552, ixpY: 175, ixpKm: 660 },
-    { id: "paris", it: "Parigi", fr: "Paris", x: 500, y: 142, ixp: "France-IX Paris", ixpX: 500, ixpY: 142, ixpKm: 20 },
-    { id: "lyon", it: "Lione", fr: "Lyon", x: 515, y: 165, ixp: "France-IX Paris", ixpX: 500, ixpY: 142, ixpKm: 400 },
-    { id: "marseille", it: "Marsiglia", fr: "Marseille", x: 520, y: 185, ixp: "France-IX Paris", ixpX: 500, ixpY: 142, ixpKm: 660 },
-    { id: "zurich", it: "Zurigo", fr: "Zurich", x: 542, y: 158, ixp: "SwissIX Zurich", ixpX: 542, ixpY: 158, ixpKm: 15 },
-    { id: "bruxelles", it: "Bruxelles", fr: "Bruxelles", x: 512, y: 124, ixp: "BNIX Bruxelles", ixpX: 512, ixpY: 124, ixpKm: 20 },
-    { id: "madrid", it: "Madrid", fr: "Madrid", x: 468, y: 202, ixp: "ESPANIX Madrid", ixpX: 468, ixpY: 202, ixpKm: 20 },
-    { id: "berlin", it: "Berlino", fr: "Berlin", x: 575, y: 122, ixp: "DE-CIX Frankfurt", ixpX: 548, ixpY: 138, ixpKm: 420 },
-    { id: "london", it: "Londra", fr: "Londres", x: 448, y: 108, ixp: "LINX London", ixpX: 448, ixpY: 108, ixpKm: 20 },
-    { id: "como", it: "Como", fr: "Côme", x: 551, y: 170, ixp: "MIX Milano", ixpX: 552, ixpY: 175, ixpKm: 45 },
-    { id: "cosenza", it: "Cosenza", fr: "Cosenza", x: 590, y: 226, ixp: "MIX Milano", ixpX: 552, ixpY: 175, ixpKm: 910 },
-    { id: "catanzaro", it: "Catanzaro", fr: "Catanzaro", x: 592, y: 231, ixp: "MIX Milano", ixpX: 552, ixpY: 175, ixpKm: 970 },
+  const ROOM_CITIES = [
+    { id: "roma", it: "Roma", fr: "Rome", en: "Rome", x: 572, y: 205, ixp: "MIX Milano", ixpX: 552, ixpY: 175, ixpKm: 480 },
+    { id: "milano", it: "Milano", fr: "Milan", en: "Milan", x: 552, y: 175, ixp: "MIX Milano", ixpX: 552, ixpY: 175, ixpKm: 25 },
+    { id: "torino", it: "Torino", fr: "Turin", en: "Turin", x: 536, y: 178, ixp: "MIX Milano", ixpX: 552, ixpY: 175, ixpKm: 140 },
+    { id: "napoli", it: "Napoli", fr: "Naples", en: "Naples", x: 584, y: 218, ixp: "MIX Milano", ixpX: 552, ixpY: 175, ixpKm: 660 },
+    { id: "paris", it: "Parigi", fr: "Paris", en: "Paris", x: 500, y: 142, ixp: "France-IX Paris", ixpX: 500, ixpY: 142, ixpKm: 20 },
+    { id: "lyon", it: "Lione", fr: "Lyon", en: "Lyon", x: 515, y: 165, ixp: "France-IX Paris", ixpX: 500, ixpY: 142, ixpKm: 400 },
+    { id: "marseille", it: "Marsiglia", fr: "Marseille", en: "Marseille", x: 520, y: 185, ixp: "France-IX Paris", ixpX: 500, ixpY: 142, ixpKm: 660 },
+    { id: "zurich", it: "Zurigo", fr: "Zurich", en: "Zurich", x: 542, y: 158, ixp: "SwissIX Zurich", ixpX: 542, ixpY: 158, ixpKm: 15 },
+    { id: "bruxelles", it: "Bruxelles", fr: "Bruxelles", en: "Brussels", x: 512, y: 124, ixp: "BNIX Bruxelles", ixpX: 512, ixpY: 124, ixpKm: 20 },
+    { id: "madrid", it: "Madrid", fr: "Madrid", en: "Madrid", x: 468, y: 202, ixp: "ESPANIX Madrid", ixpX: 468, ixpY: 202, ixpKm: 20 },
+    { id: "berlin", it: "Berlino", fr: "Berlin", en: "Berlin", x: 575, y: 122, ixp: "DE-CIX Frankfurt", ixpX: 548, ixpY: 138, ixpKm: 420 },
+    { id: "london", it: "Londra", fr: "Londres", en: "London", x: 448, y: 108, ixp: "LINX London", ixpX: 448, ixpY: 108, ixpKm: 20 },
+    { id: "como", it: "Como", fr: "Côme", en: "Como", x: 551, y: 170, ixp: "MIX Milano", ixpX: 552, ixpY: 175, ixpKm: 45 },
+    { id: "cosenza", it: "Cosenza", fr: "Cosenza", en: "Cosenza", x: 590, y: 226, ixp: "MIX Milano", ixpX: 552, ixpY: 175, ixpKm: 910 },
+    { id: "catanzaro", it: "Catanzaro", fr: "Catanzaro", en: "Catanzaro", x: 592, y: 231, ixp: "MIX Milano", ixpX: 552, ixpY: 175, ixpKm: 970 },
   ];
 
   const ROOM_PROVIDERS = {
@@ -113,7 +113,7 @@
   }
 
   function fmtNum(n, dec = 0) {
-    const locale = state.lang === "fr" ? "fr-FR" : "it-IT";
+    const locale = state.lang === "fr" ? "fr-FR" : state.lang === "en" ? "en-GB" : "it-IT";
     return Number(n).toLocaleString(locale, { minimumFractionDigits: dec, maximumFractionDigits: dec });
   }
 
@@ -450,10 +450,10 @@
     const citySel = $("room-city");
     if (citySel) {
       citySel.innerHTML = ROOM_CITIES
-        .map((c) => `<option value="${c.id}">${state.lang === "fr" ? c.fr : c.it}</option>`)
+        .map((c) => `<option value="${c.id}">${c[state.lang] || c.it}</option>`)
         .join("");
       if (!state.roomCityEdited) {
-        state.roomCityId = state.lang === "fr" ? "paris" : "roma";
+        state.roomCityId = state.lang === "fr" ? "paris" : state.lang === "en" ? "london" : "roma";
       }
       citySel.value = state.roomCityId;
     }
@@ -484,7 +484,7 @@
   function resolveRoomCity(cityId) {
     const found = ROOM_CITIES.find((c) => c.id === cityId) || ROOM_CITIES[0];
     return {
-      name: state.lang === "fr" ? found.fr : found.it,
+      name: found[state.lang] || found.it,
       ...found
     };
   }
@@ -495,7 +495,7 @@
     const citySel = $("room-city");
     if (citySel) {
       if (!state.roomCityEdited) {
-        state.roomCityId = state.lang === "fr" ? "paris" : "roma";
+        state.roomCityId = state.lang === "fr" ? "paris" : state.lang === "en" ? "london" : "roma";
       }
       citySel.value = state.roomCityId;
     }
@@ -791,7 +791,10 @@
       const p = PROFILES[state.profile] || PROFILES.medio;
       const profLabels = state.lang === "fr"
         ? { sobrio: "Sobre", medio: "Moyen", intensivo: "Intensif" }
+        : state.lang === "en"
+        ? { sobrio: "Frugal", medio: "Average", intensivo: "Intensive" }
         : { sobrio: "Sobrio", medio: "Medio", intensivo: "Intensivo" };
+
       text = t("shareMsgSim", {
         audio: fmtNum(audioG, 0),
         n,
