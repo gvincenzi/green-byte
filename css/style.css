@@ -1,11 +1,12 @@
 /* Green Byte — Visual & Eco-designed System (Zero dipendenze esterne) */
 :root {
-  --bg: #f4f7f5;
-  --surface: #ffffff;
-  --surface-alt: #ebf1ed;
+  color-scheme: light dark;
+  --bg: #eaf0ec;
+  --surface: #fafcfa;
+  --surface-alt: #e3ece6;
   --text: #132018;
   --muted: #4b5d53;
-  --border: #d2dfd6;
+  --border: #cddbd2;
   --primary: #14532d;
   --primary-soft: #dcfce7;
   --accent: #0f766e;
@@ -32,13 +33,17 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
+html {
+  background-color: var(--bg);
+}
+
 body {
   margin: 0;
   font-family: var(--font);
   font-size: 15px;
   line-height: 1.5;
   color: var(--text);
-  background: radial-gradient(circle at 15% 0%, var(--primary-soft) 0%, var(--bg) 42%);
+  background: var(--bg) radial-gradient(circle at 15% 0%, var(--primary-soft) 0%, var(--bg) 42%) no-repeat;
   min-height: 100vh;
 }
 
@@ -238,6 +243,9 @@ td a:hover { text-decoration: underline; }
 
 /* Scale & Equivalences */
 .scale-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.scale-grid.room-metrics {
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
 .metric-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
 .metric-box.highlight { background: var(--primary-soft); border-color: var(--primary); }
 .metric-big { margin: 0; font-size: 1.25rem; font-weight: 700; }

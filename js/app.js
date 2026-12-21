@@ -587,7 +587,7 @@
       animPath.classList.add("animating");
     }
 
-        const nodesLayer = $("room-nodes-layer");
+    const nodesLayer = $("room-nodes-layer");
     nodesLayer.innerHTML = nodes.map((n) => {
       const fill = n.type === "room" ? "#15803d" : n.type === "ixp" ? "#0f766e" : "#ea580c";
       const r = n.type === "room" ? 6.5 : 5;
@@ -677,10 +677,22 @@
       km: fmtNum(totalKm)
     });
 
+    const heatValEl = $("room-heat-val");
+    const heatSubEl = $("room-heat-sub");
+    if (heatValEl && heatSubEl) {
+      if (isLocal) {
+        heatValEl.textContent = t("roomHeatLocalVal");
+        heatSubEl.textContent = t("roomHeatLocalSub");
+      } else {
+        heatValEl.textContent = "+2,07 °C";
+        heatSubEl.textContent = t("roomHeatDcSub");
+      }
+    }
+    
     updateShareBar();
   }
 
-  function switchTab(tabId) {
+  function switchTab(tabId, updateHash = true) {
     const valid = ["observatory", "simulator", "room"].includes(tabId) ? tabId : "observatory";
     $("observatory").hidden = valid !== "observatory";
     $("simulator").hidden = valid !== "simulator";
@@ -693,7 +705,9 @@
       else btn.removeAttribute("aria-current");
     });
 
-    if (window.location.hash !== `#${valid}`) history.replaceState(null, "", `#${valid}`);
+    if (updateHash && window.location.hash !== `#${valid}`) {
+      history.replaceState(null, "", `#${valid}`);
+    }
 
     state.activeTab = valid;
     updateShareBar();
@@ -920,7 +934,13 @@
     mountAllSections();
     bindEvents();
     applyI18n(); // Renderizza subito 2A, 2B e 3 senza trattini "—"
-    switchTab(window.location.hash.replace("#", ""));
+
+    const initialHash = window.location.hash.replace("#", "");
+    switchTab(initialHash, Boolean(initialHash));
+    if (["observatory", "simulator", "room"].includes(initialHash)) {
+      window.scrollTo(0, 0);
+      requestAnimationFrame(() => window.scrollTo(0, 0));
+    }
 
     try {
       const res = await fetch("data/institutions.json");

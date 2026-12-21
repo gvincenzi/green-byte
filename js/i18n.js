@@ -92,6 +92,11 @@ window.GB_I18N = {
       <h3>3. Fonti di traffico dell'Osservatorio</h3>
       <p>Le stime di traffico annuo provengono da rapporti pubblici ufficiali (<em>Observatoire Vos Démarches Essentielles</em> DINUM, <em>Bilancio Sociale INPS</em>, <em>GDS UK</em>, <em>Wikimedia Foundation</em>, rapporti annuali ONG/Istituzioni).</p>
       <p><a href="data/institutions.json" download="institutions.json">⬇ Scarica il dataset completo (institutions.json)</a></p>
+      <h3>4. Impatto termico dei Data Center (Data Heat Island)</h3>
+      <p>L'indicatore in °C mostrato nella sezione 3 rappresenta un <strong>dato di contesto strutturale dell'infrastruttura attraversata</strong> e non un impatto marginale del singolo file o megabyte inviato: non esiste infatti un fattore di conversione lineare validato tra traffico dati istantaneo e temperatura locale.</p>
+      <p>Un'analisi satellitare NASA su oltre 6.000 data center extraurbani (2004–2024) rileva un aumento medio della temperatura superficiale del suolo (<em>Land Surface Temperature</em> — LST) di <strong>+2,07 °C</strong> dopo l'entrata in funzione (fino a <strong>+9,1 °C</strong> nei casi estremi), con propagazione fino a 10 km di distanza (+1 °C medio a 4,5 km) che coinvolge oltre 340 milioni di persone.</p>
+      <p><em>Nota di trasparenza:</em> lo studio è un preprint (arXiv:2603.20897) e la LST misura la temperatura superficiale del suolo (influenzata sia dal calore dissipato sia dalla trasformazione del suolo e cementificazione), distinta dalla temperatura dell'aria.</p>
+      <p>Fonte: <a href="https://arxiv.org/abs/2603.20897" target="_blank" rel="noopener noreferrer">Marinoni et al., 2026 — University of Cambridge</a>.</p>
     `,
     drawerLegalHtml: `
       <h3>Progetto civico indipendente</h3>
@@ -177,6 +182,10 @@ window.GB_I18N = {
     shareMsgObsGeneric: "Scopri l'impronta digitale dei siti pubblici e quanto CO₂e si risparmia passando alla Classe A su Green Byte:",
     shareMsgSim: "Una call solo audio WebRTC emette {audio} gCO₂e per {n} partecipanti, contro {bar} gCO₂e al bar. Il profilo digitale {profile} pesa {tot} kgCO₂e/anno. Fai il test su Green Byte!",
     shareMsgRoom: "Il Paradosso della Stanza: per inviare un messaggio a 2 metri a {city} ({sender} → {receiver}), i dati percorrono {km} km ({co2} gCO₂e). Scopri la mappa su Green Byte!",
+    roomMetricHeat: "Effetto Isola di Calore (Data Center)",
+    roomHeatDcSub: "Media LST locale nel raggio di 10 km • Picco fino a +9,1 °C",
+    roomHeatLocalVal: "Nodo locale",
+    roomHeatLocalSub: "Nessun grande data center extraurbano attraversato",
 
   },
   fr: {
@@ -271,6 +280,11 @@ window.GB_I18N = {
       <h3>3. Sources de trafic de l'Observatoire</h3>
       <p>Les estimations de trafic annuel proviennent de rapports publics officiels (<em>Observatoire Vos Démarches Essentielles</em> DINUM, <em>Bilancio Sociale INPS</em>, <em>GDS UK</em>, <em>Wikimedia Foundation</em>, rapports annuels ONG/Institutions).</p>
       <p><a href="data/institutions.json" download="institutions.json">⬇ Télécharger le jeu de données (institutions.json)</a></p>
+      <h3>4. Impact thermique des Data Centers (Data Heat Island)</h3>
+      <p>L'indicateur en °C affiché dans la section 3 représente une <strong>donnée de contexte structurelle de l'infrastructure traversée</strong> et non un impact marginal du fichier ou mégaoctet envoyé : il n'existe pas de facteur de conversion linéaire validé entre le trafic de données instantané et la température locale.</p>
+      <p>Une analyse satellitaire NASA portant sur plus de 6 000 data centers périurbains (2004–2024) relève une hausse moyenne de la température de surface du sol (<em>Land Surface Temperature</em> — LST) de <strong>+2,07 °C</strong> après leur mise en service (jusqu'à <strong>+9,1 °C</strong> dans les cas extrêmes), avec une propagation jusqu'à 10 km (+1 °C en moyenne à 4,5 km) touchant plus de 340 millions de personnes.</p>
+      <p><em>Note de transparence :</em> cette étude est un preprint (arXiv:2603.20897) et la LST mesure la température de surface du sol (influencée à la fois par la chaleur dissipée et par l'artificialisation/bétonisation des sols), distincte de la température de l'air.</p>
+      <p>Source : <a href="https://arxiv.org/abs/2603.20897" target="_blank" rel="noopener noreferrer">Marinoni et al., 2026 — University of Cambridge</a>.</p>
     `,
     drawerLegalHtml: `
       <h3>Projet civique indépendant</h3>
@@ -356,6 +370,10 @@ window.GB_I18N = {
     shareMsgObsGeneric: "Découvrez l'empreinte numérique des sites publics et les économies de CO₂e en passant en Classe A sur Green Byte :",
     shareMsgSim: "Un appel audio WebRTC émet {audio} gCO₂e pour {n} participants, contre {bar} gCO₂e au bar. Le profil numérique {profile} pèse {tot} kgCO₂e/an. Faites le test sur Green Byte !",
     shareMsgRoom: "Le Paradoxe de la Pièce : pour envoyer un message à 2 mètres à {city} ({sender} → {receiver}), les données parcourent {km} km ({co2} gCO₂e). Découvrez la carte sur Green Byte !",
+    roomMetricHeat: "Effet Îlot de Chaleur (Data Centers)",
+    roomHeatDcSub: "Moyenne LST locale dans un rayon de 10 km • Pic jusqu'à +9,1 °C",
+    roomHeatLocalVal: "Nœud local",
+    roomHeatLocalSub: "Aucun grand data center périurbain traversé",
 
   }
 };
