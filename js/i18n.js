@@ -489,7 +489,7 @@ window.GB_I18N = {
 
   },
   en: {
-    brandSub: "",
+    brandSub: " ",
     tagline: "Digital sobriety observatory & citizen carbon footprint simulator (ADEME / EcoIndex)",
     navObs: "Institutional Observatory",
     navSim: "Citizen Simulator",
