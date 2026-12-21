@@ -120,32 +120,12 @@
     "traffic_source_it": "Stima Europa Analytics / DG COMM"
   },
   {
-    "id": "info-gouv-fr",
-    "name": "Gouvernement français (info.gouv.fr)",
-    "url": "https://www.info.gouv.fr/",
-    "country": "FR",
-    "category": "parliaments",
-    "annual_visits": 35000000,
-    "traffic_source_fr": "Estimation trafic institutionnel / SIG (SimilarWeb)",
-    "traffic_source_it": "Stima traffico istituzionale / SIG (SimilarWeb)"
-  },
-  {
     "id": "assemblee-nationale-fr",
     "name": "Assemblée nationale (France)",
     "url": "https://www.assemblee-nationale.fr/",
     "country": "FR",
     "category": "parliaments",
     "annual_visits": 28000000,
-    "traffic_source_fr": "Estimation trafic institutionnel / SimilarWeb",
-    "traffic_source_it": "Stima traffico istituzionale / SimilarWeb"
-  },
-  {
-    "id": "senat-fr",
-    "name": "Sénat (France)",
-    "url": "https://www.senat.fr/",
-    "country": "FR",
-    "category": "parliaments",
-    "annual_visits": 22000000,
     "traffic_source_fr": "Estimation trafic institutionnel / SimilarWeb",
     "traffic_source_it": "Stima traffico istituzionale / SimilarWeb"
   },
@@ -160,42 +140,12 @@
     "traffic_source_it": "Stima traffico istituzionale / SimilarWeb"
   },
   {
-    "id": "legifrance-gouv-fr",
-    "name": "Légifrance (Service public du droit)",
-    "url": "https://www.legifrance.gouv.fr/",
-    "country": "FR",
-    "category": "public_services",
-    "annual_visits": 180000000,
-    "traffic_source_fr": "Estimation DINUM / SimilarWeb (portail juridique public)",
-    "traffic_source_it": "Stima DINUM / SimilarWeb (portale giuridico pubblico)"
-  },
-  {
-    "id": "quirinale-it",
-    "name": "Presidenza della Repubblica (Quirinale)",
-    "url": "https://www.quirinale.it/",
-    "country": "IT",
-    "category": "parliaments",
-    "annual_visits": 12000000,
-    "traffic_source_fr": "Estimation trafic institutionnel / SimilarWeb",
-    "traffic_source_it": "Stima traffico istituzionale / SimilarWeb"
-  },
-  {
     "id": "parlamento-it",
     "name": "Parlamento Italiano",
     "url": "https://www.parlamento.it/",
     "country": "IT",
     "category": "parliaments",
     "annual_visits": 3500000,
-    "traffic_source_fr": "Estimation trafic institutionnel / SimilarWeb",
-    "traffic_source_it": "Stima traffico istituzionale / SimilarWeb"
-  },
-  {
-    "id": "camera-it",
-    "name": "Camera dei Deputati",
-    "url": "https://www.camera.it/",
-    "country": "IT",
-    "category": "parliaments",
-    "annual_visits": 16000000,
     "traffic_source_fr": "Estimation trafic institutionnel / SimilarWeb",
     "traffic_source_it": "Stima traffico istituzionale / SimilarWeb"
   },
