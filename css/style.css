@@ -565,6 +565,24 @@ td a:hover { text-decoration: underline; }
   100% { transform: scale(2.4); opacity: 0; }
 }
 
+.map-pulse.heat {
+  stroke: #ea580c;
+}
+
+.metric-box.heat-active {
+  border-color: #ea580c;
+  background: rgba(234, 88, 12, 0.12);
+}
+.metric-box.heat-active .metric-big {
+  color: #c2410c;
+}
+@media (prefers-color-scheme: dark) {
+  .metric-box.heat-active .metric-big {
+    color: #fb923c;
+  }
+}
+
+
 .map-label {
   font-family: var(--font);
   font-size: 11px;
@@ -893,4 +911,53 @@ td a:hover { text-decoration: underline; }
     left: 0;
     right: auto;
   }
+}
+
+/* === SEZIONE 4: DATA HEAT ISLANDS === */
+.heat-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 380px) 1fr;
+  gap: 24px;
+  align-items: center;
+}
+.heat-map-col { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.heat-svg {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.heat-topo path { fill: none; stroke: var(--muted); stroke-width: 1; opacity: 0.2; }
+.heat-ring {
+  fill: #ea580c;
+  fill-opacity: 0.06;
+  stroke: #ea580c;
+  stroke-width: 1.5;
+  stroke-opacity: 0.4;
+  transition: fill-opacity 0.2s, stroke-width 0.2s, stroke-opacity 0.2s;
+}
+.heat-r0 { fill: #dc2626; fill-opacity: 0.35; stroke: #dc2626; }
+.heat-ring.active { fill-opacity: 0.28; stroke-width: 3.5; stroke-opacity: 1; }
+.heat-r0.active { fill-opacity: 0.65; }
+.heat-core-ic rect { fill: var(--surface); stroke: var(--primary); stroke-width: 1.8; }
+.heat-core-ic path { stroke: var(--primary); stroke-width: 1.5; stroke-linecap: round; }
+.heat-tabs { justify-content: center; }
+.heat-info-col { display: flex; flex-direction: column; gap: 14px; }
+.heat-panel {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-left: 4px solid #ea580c;
+  border-radius: 10px;
+  padding: 16px;
+}
+.heat-panel p { margin: 0; }
+.heat-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+@media (max-width: 768px) {
+  .heat-grid { grid-template-columns: 1fr; }
 }

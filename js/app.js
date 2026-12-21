@@ -35,7 +35,9 @@
     roomReceiver: "gmail",
     roomContent: "photo",
     roomNetwork: 1,
-    activeTab: "observatory"
+    activeTab: "observatory",
+    heatZone: "0"
+
   };
 
     const ROOM_CITIES = [
@@ -50,7 +52,10 @@
     { id: "bruxelles", it: "Bruxelles", fr: "Bruxelles", x: 512, y: 124, ixp: "BNIX Bruxelles", ixpX: 512, ixpY: 124, ixpKm: 20 },
     { id: "madrid", it: "Madrid", fr: "Madrid", x: 468, y: 202, ixp: "ESPANIX Madrid", ixpX: 468, ixpY: 202, ixpKm: 20 },
     { id: "berlin", it: "Berlino", fr: "Berlin", x: 575, y: 122, ixp: "DE-CIX Frankfurt", ixpX: 548, ixpY: 138, ixpKm: 420 },
-    { id: "london", it: "Londra", fr: "Londres", x: 448, y: 108, ixp: "LINX London", ixpX: 448, ixpY: 108, ixpKm: 20 }
+    { id: "london", it: "Londra", fr: "Londres", x: 448, y: 108, ixp: "LINX London", ixpX: 448, ixpY: 108, ixpKm: 20 },
+    { id: "como", it: "Como", fr: "Côme", x: 551, y: 170, ixp: "MIX Milano", ixpX: 552, ixpY: 175, ixpKm: 45 },
+    { id: "cosenza", it: "Cosenza", fr: "Cosenza", x: 590, y: 226, ixp: "MIX Milano", ixpX: 552, ixpY: 175, ixpKm: 910 },
+    { id: "catanzaro", it: "Catanzaro", fr: "Catanzaro", x: 592, y: 231, ixp: "MIX Milano", ixpX: 552, ixpY: 175, ixpKm: 970 },
   ];
 
   const ROOM_PROVIDERS = {
@@ -72,6 +77,7 @@
 
   let simInitialized = false;
   let roomInitialized = false;
+  let heatInitialized = false;
 
   function mountTemplate(sectionId, tplId) {
     const sec = $(sectionId);
@@ -153,6 +159,10 @@
     if (roomInitialized) {
       populateRoomSelects();
       renderRoom();
+    }
+
+    if (heatInitialized) {
+      renderHeat();
     }
 
     updateShareBar();
@@ -616,6 +626,7 @@
       return `
         <g>
           ${n.type === "room" ? `<circle class="map-pulse active" cx="${n.x}" cy="${n.y}" r="10"/>` : ""}
+          ${n.type === "dc" ? `<circle class="map-pulse heat active" cx="${n.x}" cy="${n.y}" r="10"/>` : ""}
           <circle cx="${n.x}" cy="${n.y}" r="${r}" fill="${fill}" stroke="#ffffff" stroke-width="2"/>
           <text x="${n.x + dx}" y="${n.y + dy}" text-anchor="${anchor}" class="map-label">${n.label}</text>
         </g>`;
@@ -677,13 +688,16 @@
       km: fmtNum(totalKm)
     });
 
+    const heatBoxEl = $("room-heat-box");
     const heatValEl = $("room-heat-val");
     const heatSubEl = $("room-heat-sub");
-    if (heatValEl && heatSubEl) {
+    if (heatBoxEl && heatValEl && heatSubEl) {
       if (isLocal) {
+        heatBoxEl.className = "metric-box highlight";
         heatValEl.textContent = t("roomHeatLocalVal");
         heatSubEl.textContent = t("roomHeatLocalSub");
       } else {
+        heatBoxEl.className = "metric-box heat-active";
         heatValEl.textContent = "+2,07 °C";
         heatSubEl.textContent = t("roomHeatDcSub");
       }
@@ -692,11 +706,44 @@
     updateShareBar();
   }
 
+  function bindHeatEvents() {
+    document.querySelectorAll(".heat-tabs .pill").forEach((btn) => {
+      const activate = () => {
+        state.heatZone = btn.dataset.zone;
+        renderHeat();
+      };
+      btn.addEventListener("click", activate);
+      btn.addEventListener("mouseenter", activate);
+    });
+  }
+
+  function renderHeat() {
+    if (!$("heat-svg")) return;
+    const z = state.heatZone || "0";
+    const keyMap = { "0": "0", "4.5": "45", "7": "7", "10": "10" };
+    const k = keyMap[z] || "0";
+
+    document.querySelectorAll(".heat-tabs .pill").forEach((btn) => {
+      const act = btn.dataset.zone === z;
+      btn.classList.toggle("active", act);
+      btn.setAttribute("aria-selected", String(act));
+    });
+
+    document.querySelectorAll("#heat-svg .heat-ring").forEach((ring) => {
+      ring.classList.toggle("active", ring.dataset.zone === z);
+    });
+
+    $("heat-panel-badge").textContent = t(`heatZ${k}Badge`);
+    $("heat-panel-title").textContent = t(`heatZ${k}Title`);
+    $("heat-panel-desc").textContent = t(`heatZ${k}Desc`);
+  }
+
   function switchTab(tabId, updateHash = true) {
-    const valid = ["observatory", "simulator", "room"].includes(tabId) ? tabId : "observatory";
+    const valid = ["observatory", "simulator", "room", "heat"].includes(tabId) ? tabId : "observatory";
     $("observatory").hidden = valid !== "observatory";
     $("simulator").hidden = valid !== "simulator";
     if ($("room")) $("room").hidden = valid !== "room";
+    if ($("heat")) $("heat").hidden = valid !== "heat";
 
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       const isAct = btn.dataset.tab === valid;
@@ -803,6 +850,11 @@
       mountTemplate("room", "tpl-room");
       bindRoomEvents();
       populateRoomSelects();
+    }
+    if (!heatInitialized) {
+      heatInitialized = true;
+      mountTemplate("heat", "tpl-heat");
+      bindHeatEvents();
     }
   }
 
@@ -937,7 +989,7 @@
 
     const initialHash = window.location.hash.replace("#", "");
     switchTab(initialHash, Boolean(initialHash));
-    if (["observatory", "simulator", "room"].includes(initialHash)) {
+    if (["observatory", "simulator", "room", "heat"].includes(initialHash)) {
       window.scrollTo(0, 0);
       requestAnimationFrame(() => window.scrollTo(0, 0));
     }
