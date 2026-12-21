@@ -56,6 +56,9 @@
     { id: "como", it: "Como", fr: "Côme", en: "Como", x: 551, y: 170, ixp: "MIX Milano", ixpX: 552, ixpY: 175, ixpKm: 45 },
     { id: "cosenza", it: "Cosenza", fr: "Cosenza", en: "Cosenza", x: 590, y: 226, ixp: "MIX Milano", ixpX: 552, ixpY: 175, ixpKm: 910 },
     { id: "catanzaro", it: "Catanzaro", fr: "Catanzaro", en: "Catanzaro", x: 592, y: 231, ixp: "MIX Milano", ixpX: 552, ixpY: 175, ixpKm: 970 },
+    { id: "pavia", it: "Pavia", fr: "Pavie", en: "Pavia", x: 550, y: 179, ixp: "MIX Milano", ixpX: 552, ixpY: 175, ixpKm: 40 },
+    { id: "piacenza", it: "Piacenza", fr: "Plaisance", en: "Piacenza", x: 558, y: 181, ixp: "MIX Milano", ixpX: 552, ixpY: 175, ixpKm: 70 },
+
   ];
 
   const ROOM_PROVIDERS = {
@@ -449,7 +452,10 @@
   function populateRoomSelects() {
     const citySel = $("room-city");
     if (citySel) {
-      citySel.innerHTML = ROOM_CITIES
+      const sortedCities = [...ROOM_CITIES].sort((a, b) =>
+        (a[state.lang] || a.it).localeCompare(b[state.lang] || b.it, state.lang)
+      );
+      citySel.innerHTML = sortedCities
         .map((c) => `<option value="${c.id}">${c[state.lang] || c.it}</option>`)
         .join("");
       if (!state.roomCityEdited) {
